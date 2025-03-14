@@ -29,28 +29,16 @@ export class Start extends Phaser.Scene
         this.player.setScale(2);
         this.player.setBounce(0.5);
         this.player.setCollideWorldBounds(true);
-        // this.physics.add.collider(this.player, this.platforms);
+        this.physics.add.collider(this.player, this.platforms);
 
        // static group
        this.platforms = this.physics.add.staticGroup();
-        this.platforms.create(200, 800, 'ground');
-        this.platforms.create(650, 700, 'ground');
-        this.platforms.create(1100, 600, 'ground');
-        this.platforms.create(1550, 50, 'ground');
-
-        // 500 600,  950 500,  1400 400
-        this.platforms.create(500, 600, 'smallground');
-        this.platforms.create(950, 500, 'smallground');
-        this.platforms.create(1400, 400, 'smallground');
-
-        // 800 300, 1200 350
-        this.platforms.create(800, 300, 'brokenground');
-        this.platforms.create(1200, 350, 'brokenground');
-
-        
-
-        
-    }
+       this.platforms.create(100, 850, 'ground');
+       this.platforms.create(500, 750, 'smallground');
+       this.platforms.create(900, 650, 'ground');
+       this.platforms.create(1250, 600, 'brokenground');
+       this.platforms.create(1500, 500, 'smallground');
+       this.platforms.create(1700, 400, 'ground');
 
     update()
     {
@@ -58,3 +46,4 @@ export class Start extends Phaser.Scene
     }
 }
 
+}
