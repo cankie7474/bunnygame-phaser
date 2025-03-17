@@ -47,7 +47,25 @@ export class Start extends Phaser.Scene
         // add collider | not working
         this.physics.add.collider(this.player, this.platforms);
 
+         // animation
+        this.anims.create({
+            key: 'left',
+            frames: this.anims.generateFrameNumbers('bunny', {start: 0, end: 3}), // vier frames
+            frameRate: 10,
+            repeat: -1
+        });
 
+        this.anims.create({
+            key: 'right',
+            frames: this.anims.generateFrameNumbers('bunny', {start: 5, end: 8}), // vier frames
+            frameRate: 10,
+            repeat: -1
+        });
+
+        this.anims.create({
+            key: 'turns',
+            frames: [{key: 'bunny', frame: 4}]
+        });
        
 
 }
