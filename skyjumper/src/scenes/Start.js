@@ -19,6 +19,7 @@ export class Start extends Phaser.Scene
             frameWidth: 120,
             frameHeight: 207
 
+
         });
         
         this.load.image('ground', 'assets/Environment/ground_grass.png')
