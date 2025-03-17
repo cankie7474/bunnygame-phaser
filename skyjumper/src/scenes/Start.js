@@ -1,5 +1,9 @@
 export class Start extends Phaser.Scene
 {
+    platforms;
+    player;
+
+    
     constructor()
     {
         super('Start');
@@ -47,10 +51,11 @@ export class Start extends Phaser.Scene
        this.platforms.create(1500, 500, 'smallground');
        this.platforms.create(1700, 400, 'ground');
 
-    update()
-    {
-        
-    }
+}
+
+update()
+{
+
 }
 
 }
