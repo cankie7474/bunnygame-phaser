@@ -15,8 +15,8 @@ export class Start extends Phaser.Scene
     {
         this.load.image('background', 'assets/Background/background.jpg');
         this.load.spritesheet('bunny', 'assets/bunny_spreadsheet.png', {
-            frameWidth: 28,
-            frameHeight: 48
+            frameWidth: 150,
+            frameHeight: 181
 
         });
         
