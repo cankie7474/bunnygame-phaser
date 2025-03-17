@@ -25,11 +25,18 @@ export class Start extends Phaser.Scene
         // background
         this.add.image(861, 482, 'background');
 
+        // Static group zuerst definieren
+        this.platforms = this.physics.add.staticGroup();
+
+        // Dann den Spieler hinzufügen
         this.player = this.physics.add.sprite(100, 450, 'bunny');
         this.player.setScale(2);
         this.player.setBounce(0.5);
         this.player.setCollideWorldBounds(true);
+
+        // Collider nach der Definition der Plattformen setzen
         this.physics.add.collider(this.player, this.platforms);
+
 
        // static group
        this.platforms = this.physics.add.staticGroup();
