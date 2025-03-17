@@ -2,6 +2,8 @@ export class Start extends Phaser.Scene
 {
     platforms;
     player;
+    background;
+    ground;
 
 
     constructor()
@@ -26,17 +28,15 @@ export class Start extends Phaser.Scene
 
     create()
     {
-        // background
-        this.add.image(861, 482, 'background');
 
-        // static group
-        this.platforms = this.physics.add.staticGroup();
-        this.platforms.create(100, 850, 'ground');
-        this.platforms.create(500, 750, 'smallground');
-        this.platforms.create(900, 650, 'ground');
-        this.platforms.create(1250, 600, 'brokenground');
-        this.platforms.create(1500, 500, 'smallground');
-        this.platforms.create(1700, 400, 'ground');
+        this.background = this.add.tileSprite(0, 0, 1722, 964, 'background');
+        this.background.setOrigin(0, 0); 
+        // Boden anpassen
+        this.ground = this.add.tileSprite(0, 914, 1722, 50, 'ground');  
+        this.ground.setOrigin(0, 0); 
+      
+
+        
 
         // add player
         this.player = this.physics.add.sprite(100, 450, 'bunny');
@@ -72,7 +72,11 @@ export class Start extends Phaser.Scene
 
 update()
 {
+    // Hintergrund bewegen
+    this.background.tilePositionX += 2;
 
+    // Boden bewegen
+    this.ground.tilePositionX += 4;
 }
 
 }
