@@ -3,7 +3,7 @@ export class Start extends Phaser.Scene
     platforms;
     player;
 
-    
+
     constructor()
     {
         super('Start');
@@ -29,8 +29,14 @@ export class Start extends Phaser.Scene
         // background
         this.add.image(861, 482, 'background');
 
-        // add staticgroup
-        this.platforms = this.physics.add.staticGroup();
+        // static group
+       this.platforms = this.physics.add.staticGroup();
+       this.platforms.create(100, 850, 'ground');
+       this.platforms.create(500, 750, 'smallground');
+       this.platforms.create(900, 650, 'ground');
+       this.platforms.create(1250, 600, 'brokenground');
+       this.platforms.create(1500, 500, 'smallground');
+       this.platforms.create(1700, 400, 'ground');
 
         // add player
         this.player = this.physics.add.sprite(100, 450, 'bunny');
@@ -42,14 +48,7 @@ export class Start extends Phaser.Scene
         this.physics.add.collider(this.player, this.platforms);
 
 
-       // static group
-       this.platforms = this.physics.add.staticGroup();
-       this.platforms.create(100, 850, 'ground');
-       this.platforms.create(500, 750, 'smallground');
-       this.platforms.create(900, 650, 'ground');
-       this.platforms.create(1250, 600, 'brokenground');
-       this.platforms.create(1500, 500, 'smallground');
-       this.platforms.create(1700, 400, 'ground');
+       
 
 }
 
