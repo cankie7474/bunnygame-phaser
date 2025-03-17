@@ -5,5 +5,5 @@
 |07.03.2025          |2|Projekteinrichtung, Assets, Git (Can und Antonio)|
 |10.03.2025          |2|PSP-erstellen (Antonio), Background-Assets in Phaser einfügen (Can), hinzufügen von Meilensteinen und Roadmap (Antonio)|
 |14.03.2025          |2|vervollständigen des PSPs (Antonio), Map erstellen (Can),                     |
-|17.03.2025          |2|                  |
+|17.03.2025          |2|Spritesheet-Image anpassen (Can), Animationen (Antonio),                   |
 
