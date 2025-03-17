@@ -3,7 +3,8 @@ export class Start extends Phaser.Scene
     platforms;
     player;
     background;
-    
+    maxPlatforms = 3;
+    minPlatformDistance = 150;
 
 
     constructor()
@@ -36,7 +37,11 @@ export class Start extends Phaser.Scene
             immovable: true, // Alle Plattformen sind unbeweglich
             allowGravity: false // Keine Schwerkraft auf den Plattformen
         });
-        this.createGround();
+
+         for (let i = 0; i < this.maxPlatforms; i++) {
+            this.createGround();
+        }
+        
       
 
         
@@ -63,15 +68,23 @@ export class Start extends Phaser.Scene
         frameRate: 10,
         repeat: -1
         });
+
+       
        
 
 }
   createGround() {
+
+        if (this.platforms.getChildren().length >= this.maxPlatforms) {
+            return; // Wenn bereits 3 Plattformen existieren, nichts tun
+        }
         // Zufällige Höhe für den Boden
-        const randomHeight = Phaser.Math.Between(500, 600);
+        const randomHeight = Phaser.Math.Between(50, 900);
+
+        const randomX = Phaser.Math.Between(1722, 2000);
 
         // Erstelle Boden auf der rechten Seite des Bildschirms
-        const platform = this.add.tileSprite(1722, randomHeight, 1722, 50, 'ground');
+        const platform = this.add.sprite(randomX, randomHeight, 'ground');
         platform.setOrigin(0.5, 1);
         // Füge den Boden der Gruppe hinzu
         this.platforms.add(platform);
