@@ -44,7 +44,9 @@ export class Start extends Phaser.Scene
         }
         
       
-
+         for (let i = 0; i < this.maxPlatforms; i++) {
+        this.createGround();
+    }
         
 
         // add player
@@ -82,7 +84,22 @@ export class Start extends Phaser.Scene
         // Zufällige Höhe für den Boden
         const randomHeight = Phaser.Math.Between(50, 900);
 
-        const randomX = Phaser.Math.Between(1722, 2000);
+
+         // Wenn keine Plattformen existieren, setze die erste Plattform zufällig
+        let lastPlatformX = this.platforms.getChildren().length > 0 
+                        ? this.platforms.getChildren()[this.platforms.getChildren().length - 1].x
+                        : 0; // Wenn keine Plattform existiert, beginne bei 0
+
+        
+
+        let randomX = 0;
+        if (this.platforms.getChildren().length < 2){
+        randomX = Phaser.Math.Between(lastPlatformX + 450, 2000);
+        }
+        else{
+        randomX = Phaser.Math.Between(lastPlatformX + 900, 2000);
+        }
+        
 
         // Erstelle Boden auf der rechten Seite des Bildschirms
         const platform = this.add.sprite(randomX, randomHeight, 'ground');
