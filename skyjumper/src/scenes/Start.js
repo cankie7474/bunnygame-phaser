@@ -40,14 +40,16 @@ export class Start extends Phaser.Scene
             allowGravity: false // Keine Schwerkraft auf den Plattformen
         });
 
+        this.platforms.create(300, 450, 'ground');
+        this.platforms.create(1200, 400, 'ground');
+        this.platforms.create(1800, 600, 'ground');
+
         for (let i = 0; i < this.maxPlatforms; i++) {
             this.createGround();
         }
         
       
-        for (let i = 0; i < this.maxPlatforms; i++) {
-            this.createGround();
-        }
+        
         
 
         // add player
@@ -120,7 +122,7 @@ export class Start extends Phaser.Scene
 
         // Erstelle Boden auf der rechten Seite des Bildschirms
         const platform = this.add.sprite(randomX, randomHeight, 'ground');
-        platform.setOrigin(0.5, 1);
+        
         // Füge den Boden der Gruppe hinzu
         this.platforms.add(platform);
     }
