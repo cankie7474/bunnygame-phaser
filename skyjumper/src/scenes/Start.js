@@ -53,7 +53,6 @@ export class Start extends Phaser.Scene
         // add player
         this.player = this.physics.add.sprite(100, 450, 'bunny');
         this.player.setScale(0.5);
-        this.player.setBounce(0.5);
         this.player.setCollideWorldBounds(true);
 
         // add collider
@@ -72,6 +71,16 @@ export class Start extends Phaser.Scene
             frameRate: 10,
             repeat: -1
         });
+        this.anims.create({
+            key: 'turns',
+            frames: [{key: 'bunny', frame: 0}]
+        });
+        this.anims.create({
+            key: 'jump',
+            frames: [{key: 'bunny', frame: 5}]
+        });
+        
+        
 
         this.cursors = this.input.keyboard.createCursorKeys();
 
@@ -144,10 +153,20 @@ export class Start extends Phaser.Scene
         if  (this.cursors.right.isDown){
             this.player.setVelocityX(160);
             this.player.anims.play('right', true);
+            
         }
         else if (this.cursors.left.isDown){
             this.player.setVelocityX(-160);
             this.player.anims.play('left', true);
+        }
+        else{
+            this.player.setVelocityX(0);
+            this.player.anims.play('turns', true);
+        }
+        if (this.cursors.up.isDown && this.player.body.blocked.down){
+            this.player.setVelocityY(-350);
+            this.player.anims.play('jump', true);
+
         }
 
         
