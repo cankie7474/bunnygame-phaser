@@ -1,6 +1,7 @@
 export class Start extends Phaser.Scene
 {
     platforms;
+    cursors;
     player;
     background;
     maxPlatforms = 3;
@@ -57,14 +58,14 @@ export class Start extends Phaser.Scene
         this.physics.add.collider(this.player, this.platforms);
 
          this.anims.create({
-        key: 'walk_left',
+        key: 'left',
         frames: this.anims.generateFrameNumbers('bunny', { start: 1, end: 2 }),
         frameRate: 10,
         repeat: -1
         });
 
         this.anims.create({
-        key: 'walk_right',
+        key: 'right',
         frames: this.anims.generateFrameNumbers('bunny', { start: 3, end: 4 }),
         frameRate: 10,
         repeat: -1
@@ -73,7 +74,7 @@ export class Start extends Phaser.Scene
        
        
 
-}
+    }
   createGround() {
 
         if (this.platforms.getChildren().length >= this.maxPlatforms) {
@@ -99,14 +100,17 @@ export class Start extends Phaser.Scene
         this.platforms.getChildren().forEach(function(ground) {
             ground.x -= 4; // Beweg die Böden nach links
 
-            // Wenn der Boden aus dem Bildschirm verschwindet, erstell einen neuen Boden
-            if (ground.x < -ground.width) {
-                // Zerstöre den Boden und erstelle einen neuen Boden mit einer zufälligen Höhe
-                ground.destroy();
-                this.createGround();  // Erstelle einen neuen Boden am rechten Rand
-            }
+        // Wenn der Boden aus dem Bildschirm verschwindet, erstell einen neuen Boden
+        if (ground.x < -ground.width) {
+            // Zerstöre den Boden und erstelle einen neuen Boden mit einer zufälligen Höhe
+            ground.destroy();
+            this.createGround();  // Erstelle einen neuen Boden am rechten Rand
+        }
         }, this);  // Achte darauf, dass der Kontext korrekt gesetzt wird
+
+        
+
     
     
-}
+                }
 }
