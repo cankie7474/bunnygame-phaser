@@ -125,6 +125,15 @@ export class Start extends Phaser.Scene
         }
         }, this);  // Achte darauf, dass der Kontext korrekt gesetzt wird
 
+        if  (this.cursors.right.isDown){
+            this.player.setVelocityX(160);
+            this.player.anims.play('right', true);
+        }
+        else if (this.cursors.left.isDown){
+            this.player.setVelocityX(-160);
+            this.player.anims.play('left', true);
+        }
+        
         
 
     
