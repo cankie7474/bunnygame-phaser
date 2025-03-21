@@ -73,6 +73,8 @@ export class Start extends Phaser.Scene
             repeat: -1
         });
 
+        this.cursors = this.input.keyboard.createCursorKeys();
+
        
        
 
