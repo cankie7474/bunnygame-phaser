@@ -35,19 +35,19 @@ export class Start extends Phaser.Scene
         this.background = this.add.tileSprite(0, 0, 1722, 964, 'background');
         this.background.setOrigin(0, 0); 
         // Boden anpassen
-         this.platforms = this.physics.add.group({
+        this.platforms = this.physics.add.group({
             immovable: true, // Alle Plattformen sind unbeweglich
             allowGravity: false // Keine Schwerkraft auf den Plattformen
         });
 
-         for (let i = 0; i < this.maxPlatforms; i++) {
+        for (let i = 0; i < this.maxPlatforms; i++) {
             this.createGround();
         }
         
       
-         for (let i = 0; i < this.maxPlatforms; i++) {
-        this.createGround();
-    }
+        for (let i = 0; i < this.maxPlatforms; i++) {
+            this.createGround();
+        }
         
 
         // add player
@@ -59,18 +59,18 @@ export class Start extends Phaser.Scene
         // add collider
         this.physics.add.collider(this.player, this.platforms);
 
-         this.anims.create({
-        key: 'left',
-        frames: this.anims.generateFrameNumbers('bunny', { start: 1, end: 2 }),
-        frameRate: 10,
-        repeat: -1
+        this.anims.create({
+            key: 'left',
+            frames: this.anims.generateFrameNumbers('bunny', { start: 1, end: 2 }),
+            frameRate: 10,
+            repeat: -1
         });
 
         this.anims.create({
-        key: 'right',
-        frames: this.anims.generateFrameNumbers('bunny', { start: 3, end: 4 }),
-        frameRate: 10,
-        repeat: -1
+            key: 'right',
+            frames: this.anims.generateFrameNumbers('bunny', { start: 3, end: 4 }),
+            frameRate: 10,
+            repeat: -1
         });
 
        
@@ -82,11 +82,25 @@ export class Start extends Phaser.Scene
         if (this.platforms.getChildren().length >= this.maxPlatforms) {
             return; // Wenn bereits 3 Plattformen existieren, nichts tun
         }
-        // Zufällige Höhe für den Boden
-        const randomHeight = Phaser.Math.Between(50, 900);
+        
+        let lastPlatformY = this.platforms.getChildren().length > 0 
+                        ? this.platforms.getChildren()[this.platforms.getChildren().length - 1].y
+                        :0;
+
+        let randomHeight = 0;
+        if (lastPlatformY > 700){
+            randomHeight = Phaser.Math.Between(lastPlatformY - 200, 700);
+        }
+        else if (lastPlatformY < 200){
+            randomHeight = Phaser.Math.Between(lastPlatformY, lastPlatformY + 200);
+        }
+        else {
+            randomHeight = Phaser.Math.Between(lastPlatformY - 200, lastPlatformY + 200);
+        }
+        
 
 
-         // Wenn keine Plattformen existieren, setze die erste Plattform zufällig
+        // Wenn keine Plattformen existieren, setze die erste Plattform zufällig
         let lastPlatformX = this.platforms.getChildren().length > 0 
                         ? this.platforms.getChildren()[this.platforms.getChildren().length - 1].x
                         : 0; // Wenn keine Plattform existiert, beginne bei 0
@@ -95,10 +109,10 @@ export class Start extends Phaser.Scene
 
         let randomX = 0;
         if (this.platforms.getChildren().length < 2){
-        randomX = Phaser.Math.Between(lastPlatformX + 450, 2000);
+            randomX = Phaser.Math.Between(lastPlatformX + 450, 2000);
         }
         else{
-        randomX = Phaser.Math.Between(lastPlatformX + 900, 2000);
+            randomX = Phaser.Math.Between(lastPlatformX + 900, 2000);
         }
         
 
@@ -125,9 +139,13 @@ export class Start extends Phaser.Scene
         }
         }, this);  // Achte darauf, dass der Kontext korrekt gesetzt wird
 
-        
-
-    
-    
-                }
+        if  (this.cursors.right.isDown){
+            this.player.setVelocityX(160);
+            this.player.anims.play('right', true);
+        }
+        else if (this.cursors.left.isDown){
+            this.player.setVelocityX(-160);
+            this.player.anims.play('left', true);
+        }
+}
 }
