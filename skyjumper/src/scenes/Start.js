@@ -77,7 +77,7 @@ export class Start extends Phaser.Scene
        
 
     }
-  createGround() {
+    createGround() {
 
         if (this.platforms.getChildren().length >= this.maxPlatforms) {
             return; // Wenn bereits 3 Plattformen existieren, nichts tun
@@ -123,7 +123,7 @@ export class Start extends Phaser.Scene
         this.platforms.add(platform);
     }
 
-        update() {
+    update() {
         // Hintergrund bewegen
         this.background.tilePositionX += 1;
 
