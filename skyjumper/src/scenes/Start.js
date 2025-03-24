@@ -10,6 +10,7 @@ export class Start extends Phaser.Scene
     background;
     maxPlatforms = 3;
     minPlatformDistance = 150;
+    
 
 
     constructor()
@@ -88,25 +89,15 @@ export class Start extends Phaser.Scene
             frames: [{key: 'bunny', frame: 5}]
         });
         
-        
 
-       
-
-       
-
-        
-
-        
-
-        
-        
         
         this.cursors = this.input.keyboard.createCursorKeys();
 
-       
+        this.carrots = this.add.group(); // Gruppe der carrots definiert
        
 
     }
+
     createGround() {
 
         if (this.platforms.getChildren().length >= this.maxPlatforms) {
@@ -157,7 +148,7 @@ export class Start extends Phaser.Scene
 
         this.platformCounter++;
 
-        // 🥕 Bei jeder 5. Plattform Karotte erzeugen
+        // Bei jeder 5. Plattform Karotte erzeugen
         if (this.platformCounter % 5 === 0) {
             const carrot = this.carrots.create(platform.x, platform.y - 50, 'carrot');
             carrot.setScale(0.5); // falls zu groß
@@ -211,21 +202,15 @@ export class Start extends Phaser.Scene
             this.player.anims.play('jump', true);
 
         }
-
-        
-        
-
-    
-    
-                }
-
-collectCarrot(player, carrot) {
-    carrot.disableBody(true, true);
-    this.score += 10;
-
-    if (this.scoreText) {
-        this.scoreText.setText('Score: ' + this.score);
     }
-}
+
+    collectCarrot(player, carrot) {
+        carrot.disableBody(true, true);
+        this.score += 10;
+
+        if (this.scoreText) {
+            this.scoreText.setText('Score: ' + this.score);
+        }
+    }
 
 }
