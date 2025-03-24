@@ -15,11 +15,14 @@ export class Startgame extends Phaser.Scene {
     }
 
     create() {
+
+        this.background = this.add.tileSprite(860, 482, 0, 0, 'background');
+
         // Hintergrundtext für das Menü
-        this.add.text(400, 200, 'Willkommen zum Spiel!', { fontSize: '32px', fill: '#fff' }).setOrigin(0.5);
+        this.add.text(860, 200, 'Willkommen zum Spiel!', { fontSize: '32px', fill: '#000' }).setOrigin(0.5);
 
         // Start-Button hinzufügen
-        let startButton = this.add.sprite(400, 400, 'button').setInteractive();
+        let startButton = this.add.sprite(860, 482, 'button').setInteractive();
 
         // Klick- oder Touch-Ereignis für den Start-Button
         startButton.on('pointerdown', () => {
@@ -27,7 +30,7 @@ export class Startgame extends Phaser.Scene {
         });
 
         // Text für den Start-Button
-        this.add.text(400, 380, 'Start', { fontSize: '24px', fill: '#fff' }).setOrigin(0.5);
+        this.add.text(860, 482, 'Start', { fontSize: '24px', fill: '#000' }).setOrigin(0.5);
 
         // Drücke eine Taste, um das Spiel zu starten
         this.input.keyboard.on('keydown-ENTER', () => {
