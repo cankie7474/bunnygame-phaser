@@ -3,6 +3,10 @@ export class Start extends Phaser.Scene
     platforms;
     cursors;
     player;
+    carrots;
+    platformCounter = 0;
+    score = 0;
+    scoreText;
     background;
     maxPlatforms = 3;
     minPlatformDistance = 150;
@@ -26,6 +30,7 @@ export class Start extends Phaser.Scene
         this.load.image('ground', 'assets/Environment/ground_grass.png')
         this.load.image('smallground', 'assets/Environment/ground_grass_small.png')
         this.load.image('brokenground', 'assets/Environment/ground_grass_small_broken.png')
+        this.load.image('carrot', 'assets/Items/carrot_gold.png')
         
     }
 
@@ -85,6 +90,17 @@ export class Start extends Phaser.Scene
         
         
 
+       
+
+       
+
+        
+
+        
+
+        
+        
+        
         this.cursors = this.input.keyboard.createCursorKeys();
 
        
@@ -136,6 +152,19 @@ export class Start extends Phaser.Scene
         
         // Füge den Boden der Gruppe hinzu
         this.platforms.add(platform);
+
+        // Karotte nach jeder 5. Plattform erzeugen
+
+        this.platformCounter++;
+
+        // 🥕 Bei jeder 5. Plattform Karotte erzeugen
+        if (this.platformCounter % 5 === 0) {
+            const carrot = this.carrots.create(platform.x, platform.y - 50, 'carrot');
+            carrot.setScale(0.5); // falls zu groß
+        }
+
+
+
     }
 
     update() {
@@ -153,6 +182,16 @@ export class Start extends Phaser.Scene
             this.createGround();  // Erstelle einen neuen Boden am rechten Rand
         }
         }, this);  // Achte darauf, dass der Kontext korrekt gesetzt wird
+
+        // karotte mitbewegen und despawnen
+        this.carrots.getChildren().forEach(function(carrot) {
+            carrot.x -= 3;
+
+            if (carrot.x < -carrot.width) {
+            carrot.destroy();
+            }
+        }, this);
+
 
         if  (this.cursors.right.isDown){
             this.player.setVelocityX(160);
@@ -179,4 +218,14 @@ export class Start extends Phaser.Scene
     
     
                 }
+
+collectCarrot(player, carrot) {
+    carrot.disableBody(true, true);
+    this.score += 10;
+
+    if (this.scoreText) {
+        this.scoreText.setText('Score: ' + this.score);
+    }
+}
+
 }
