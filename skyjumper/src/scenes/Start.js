@@ -94,20 +94,19 @@ export class Start extends Phaser.Scene
         
         this.cursors = this.input.keyboard.createCursorKeys();
 
-        this.carrots = this.add.group(); // Gruppe der carrots definiert
+        this.carrots = this.add.group({
+            allowGravity: false
+        }); // Gruppe der carrots definiert
        
 
-        this.carrots = this.physics.add.group({
-            key: 'carrot',
-            repeat: 11,
-            setXY: {x:12, y:0, stepX:70}
-        });
+        this.carrots = this.physics.add.group();
 
         const collectCarrots = (player, carrot) => {
             carrot.disableBody(true, true);
             this.score = this.score + 10;
             this.scoreText.setText('Score: ' + this.score);
         }
+        this.physics.add.collider(this.carrots, this.platforms);
         this.physics.add.overlap(this.player, this.carrots, collectCarrots, null, this);
         this.scoreText = this.add.text(16, 16, 'Score: 0', {fontSize: '32px', fill: '#000'});
 
@@ -163,9 +162,9 @@ export class Start extends Phaser.Scene
         this.platformCounter++;
 
         // Bei jeder 5. Plattform Karotte erzeugen
-        if (this.platformCounter % 5 === 0) {
-            const carrot = this.carrots.create(platform.x, platform.y - 50, 'carrot');
-            carrot.setScale(0.5); // falls zu groß
+        if (this.platformCounter % 3 === 0) {
+            const carrot = this.carrots.create(platform.x, platform.y - 150, 'carrot');
+            carrot.setScale(0.75); // falls zu groß
         }
 
 
@@ -212,19 +211,12 @@ export class Start extends Phaser.Scene
             this.player.anims.play('turns', true);
         }
         if (this.cursors.up.isDown && this.player.body.blocked.down){
-            this.player.setVelocityY(-250);
+            this.player.setVelocityY(-350);
             this.player.anims.play('jump', true);
 
         }
     }
 
-    collectCarrot(player, carrot) {
-        carrot.disableBody(true, true);
-        this.score += 10;
-
-        if (this.scoreText) {
-            this.scoreText.setText('Score: ' + this.score);
-        }
-    }
+    
 
 }
