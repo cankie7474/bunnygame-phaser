@@ -6,4 +6,4 @@
 |10.03.2025          |2|PSP-erstellen (Antonio), Background-Assets in Phaser einfügen (Can), hinzufügen von Meilensteinen und Roadmap (Antonio)|
 |14.03.2025          |2|vervollständigen des PSPs (Antonio), Map erstellen (Can),                     |
 |17.03.2025          |2|Spritesheet-Image anpassen (Can), Animationen (Can), Beweglich Plattformen und Background (Antonio)                   |
-|21.03.2025          |2|                 |
+|21.03.2025          |2|Plattformen richtig angeordnet (Antonio), Animationen: Jump, Run, ... (Can)                 |
