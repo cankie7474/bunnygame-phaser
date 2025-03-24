@@ -45,11 +45,12 @@ export class Start extends Phaser.Scene
             immovable: true, // Alle Plattformen sind unbeweglich
             allowGravity: false // Keine Schwerkraft auf den Plattformen
         });
+       ;
 
         this.platforms.create(350, 450, 'ground');
         this.platforms.create(1200, 400, 'ground');
         this.platforms.create(1800, 600, 'ground');
-        
+
 
         for (let i = 0; i < this.maxPlatforms; i++) {
             this.createGround();
@@ -95,6 +96,20 @@ export class Start extends Phaser.Scene
 
         this.carrots = this.add.group(); // Gruppe der carrots definiert
        
+
+        this.carrots = this.physics.add.group({
+            key: 'carrot',
+            repeat: 11,
+            setXY: {x:12, y:0, stepX:70}
+        });
+
+        const collectCarrots = (player, carrot) => {
+            carrot.disableBody(true, true);
+            this.score = this.score + 10;
+            this.scoreText.setText('Score: ' + this.score);
+        }
+        this.physics.add.overlap(this.player, this.carrots, collectCarrots, null, this);
+        this.scoreText = this.add.text(16, 16, 'Score: 0', {fontSize: '32px', fill: '#000'});
 
     }
 
@@ -144,8 +159,7 @@ export class Start extends Phaser.Scene
         // Füge den Boden der Gruppe hinzu
         this.platforms.add(platform);
 
-        // Karotte nach jeder 5. Plattform erzeugen
-
+        
         this.platformCounter++;
 
         // Bei jeder 5. Plattform Karotte erzeugen
