@@ -40,7 +40,7 @@ export class Start extends Phaser.Scene
             allowGravity: false // Keine Schwerkraft auf den Plattformen
         });
 
-        this.platforms.create(300, 450, 'ground');
+        this.platforms.create(350, 450, 'ground');
         this.platforms.create(1200, 400, 'ground');
         this.platforms.create(1800, 600, 'ground');
         
@@ -54,7 +54,7 @@ export class Start extends Phaser.Scene
         
 
         // add player
-        this.player = this.physics.add.sprite(100, 450, 'bunny');
+        this.player = this.physics.add.sprite(100, 350, 'bunny');
         this.player.setScale(0.5);
         this.player.setCollideWorldBounds(true);
 
@@ -144,7 +144,7 @@ export class Start extends Phaser.Scene
 
         // Alle Plattformen bewegen
         this.platforms.getChildren().forEach(function(ground) {
-            ground.x -= 4; // Beweg die Böden nach links
+            ground.x -= 3; // Beweg die Böden nach links
 
         // Wenn der Boden aus dem Bildschirm verschwindet, erstell einen neuen Boden
         if (ground.x < -ground.width) {
@@ -168,7 +168,7 @@ export class Start extends Phaser.Scene
             this.player.anims.play('turns', true);
         }
         if (this.cursors.up.isDown && this.player.body.blocked.down){
-            this.player.setVelocityY(-350);
+            this.player.setVelocityY(-250);
             this.player.anims.play('jump', true);
 
         }
