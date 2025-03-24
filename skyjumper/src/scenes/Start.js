@@ -10,6 +10,10 @@ export class Start extends Phaser.Scene
     background;
     maxPlatforms = 3;
     minPlatformDistance = 150;
+    gameOver = false;
+    gameOverText;
+    highscore = 0;
+
     
 
 
@@ -56,7 +60,15 @@ export class Start extends Phaser.Scene
         }
         
       
+        // In create()
+        this.deathZone = this.physics.add.staticGroup();
+        this.deathZone.create(400, 982, 'ground').setScale(10, 1).refreshBody();
+
+
         
+
+
+
         
 
         // add player
@@ -66,6 +78,9 @@ export class Start extends Phaser.Scene
 
         // add collider
         this.physics.add.collider(this.player, this.platforms);
+
+        this.physics.add.collider(this.player, this.deathZone, this.handleGameOver, null, this);
+
 
         this.anims.create({
             key: 'left',
@@ -155,8 +170,43 @@ export class Start extends Phaser.Scene
         }
 
 
-
     }
+
+handleGameOver() {
+    if (this.gameOver) return;
+    console.log('Game Over');
+    this.gameOver = true;
+
+    this.physics.pause();
+    this.player.anims.stop();
+    this.player.setTint(0xff0000);
+
+    const cam = this.cameras.main;
+
+    // 🖤 Einfacher dunkler Hintergrund
+    this.add.rectangle(
+        cam.scrollX + cam.width / 2,
+        cam.scrollY + cam.height / 2,
+        cam.width,
+        cam.height,
+        0x000000,
+        0.5
+    ).setOrigin(0.5);
+
+    // Weißer Text drüber
+    this.gameOverText = this.add.text(
+        cam.scrollX + cam.width / 2,
+        cam.scrollY + cam.height / 2,
+        `Game Over\n\nScore: ${this.score}\nHighscore: ${this.highscore}\n\nDrücke R zum Neustart`,
+        { fontSize: '32px', fill: '#fff', align: 'center' }
+    ).setOrigin(0.5);
+
+    this.input.keyboard.once('keydown-R', () => {
+        this.scene.restart();
+    });
+}
+
+
 
     update() {
         // Hintergrund bewegen
@@ -212,5 +262,7 @@ export class Start extends Phaser.Scene
             this.scoreText.setText('Score: ' + this.score);
         }
     }
+
+    
 
 }
