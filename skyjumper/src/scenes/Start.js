@@ -10,6 +10,7 @@ export class Start extends Phaser.Scene
     background;
     maxPlatforms = 3;
     minPlatformDistance = 150;
+    speedFactor = 1;
     
 
 
@@ -101,13 +102,8 @@ export class Start extends Phaser.Scene
 
         this.carrots = this.physics.add.group();
 
-        const collectCarrots = (player, carrot) => {
-            carrot.disableBody(true, true);
-            this.score = this.score + 10;
-            this.scoreText.setText('Score: ' + this.score);
-        }
         this.physics.add.collider(this.carrots, this.platforms);
-        this.physics.add.overlap(this.player, this.carrots, collectCarrots, null, this);
+        this.physics.add.overlap(this.player, this.carrots, this.collectCarrots, null, this);
         this.scoreText = this.add.text(16, 16, 'Score: 0', {fontSize: '32px', fill: '#000'});
 
     }
@@ -171,13 +167,26 @@ export class Start extends Phaser.Scene
 
     }
 
+    collectCarrots(player, carrot) {
+        carrot.disableBody(true, true);
+    
+        this.score += 10;
+        this.scoreText.setText('Score: ' + this.score);
+
+        // 🔥 Tempo erhöhen bei jedem 200. Punkt
+        if (this.score % 10 === 0) {
+            this.speedFactor *= 1.2;
+            console.log(`Tempo erhöht auf ${this.speedFactor}`);
+        }
+    }
+
     update() {
         // Hintergrund bewegen
-        this.background.tilePositionX += 1;
+        this.background.tilePositionX += 1 * this.speedFactor;
 
         // Alle Plattformen bewegen
         this.platforms.getChildren().forEach(function(ground) {
-            ground.x -= 3; // Beweg die Böden nach links
+            ground.x -= 3 * this.speedFactor; // Beweg die Böden nach links
 
         // Wenn der Boden aus dem Bildschirm verschwindet, erstell einen neuen Boden
         if (ground.x < -ground.width) {
@@ -189,13 +198,12 @@ export class Start extends Phaser.Scene
 
         // karotte mitbewegen und despawnen
         this.carrots.getChildren().forEach(function(carrot) {
-            carrot.x -= 3;
+            carrot.x -= 3 * this.speedFactor;
 
             if (carrot.x < -carrot.width) {
             carrot.destroy();
             }
         }, this);
-
 
         if  (this.cursors.right.isDown){
             this.player.setVelocityX(160);
