@@ -111,6 +111,10 @@ export class Start extends Phaser.Scene
             key: 'jump',
             frames: [{key: 'bunny', frame: 5}]
         });
+        this.anims.create({
+            key: 'godown',
+            frames: [{key: 'bunny', frame: 5}]
+        });
         
 
         
@@ -279,7 +283,10 @@ export class Start extends Phaser.Scene
         if (this.cursors.up.isDown && this.player.body.blocked.down){
             this.player.setVelocityY(-400);
             this.player.anims.play('jump', true);
-
+        }
+        if (this.cursors.down.isDown){
+            this.player.setVelocityY(400);
+            this.player.anims.play('godown', true);
         }
     }
 
