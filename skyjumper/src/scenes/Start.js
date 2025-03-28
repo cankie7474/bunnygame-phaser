@@ -273,7 +273,7 @@ handleGameOver() {
             this.player.anims.play('turns', true);
         }
         if (this.cursors.up.isDown && this.player.body.blocked.down){
-            this.player.setVelocityY(-350);
+            this.player.setVelocityY(-400);
             this.player.anims.play('jump', true);
 
         }
