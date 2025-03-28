@@ -1,4 +1,4 @@
-"# spiel-Coux-toni" 
+# spiel-Coux-toni
 
 |Datum          |Stunden|Tätigkeit                  |
 |------         |------|---------                  |
@@ -8,3 +8,4 @@
 |17.03.2025          |2|Spritesheet-Image anpassen (Can), Animationen (Can), Beweglich Plattformen und Background (Antonio)                   |
 |21.03.2025          |2|Plattformen richtig angeordnet (Antonio), Animationen: Jump, Run, ... (Can)                 |
 |24.03.2025          |2|Start-Menu (Antonio), Münzen einfügen (Can), PSP erneuert/verbessert (Antonio), Spieler stirbt (Can), Collect Carrots (Antonio)                 |
+|28.03.2025          |2|Restart-Menu (Can), godown-Animation (Antonio), Plattform Höhen und Spawnpunkt des Bunnys angepasst (Can und Antonio),                 |
