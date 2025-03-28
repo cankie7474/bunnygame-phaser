@@ -80,7 +80,7 @@ export class Start extends Phaser.Scene
         
 
         // add player
-        this.player = this.physics.add.sprite(100, 350, 'bunny');
+        this.player = this.physics.add.sprite(350, 350, 'bunny');
         this.player.setScale(0.5);
         this.player.setCollideWorldBounds(true);
 
