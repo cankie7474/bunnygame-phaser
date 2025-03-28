@@ -231,8 +231,8 @@ export class Start extends Phaser.Scene
         this.scoreText.setText('Score: ' + this.score);
 
         // 🔥 Tempo erhöhen bei jedem 200. Punkt
-        if (this.score % 100 === 0) {
-            this.speedFactor *= 1.2;
+        if (this.score % 50 === 0) {
+            this.speedFactor *= 1.1;
             console.log(`Tempo erhöht auf ${this.speedFactor}`);
         }
     }
