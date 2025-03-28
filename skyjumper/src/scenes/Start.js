@@ -43,6 +43,8 @@ export class Start extends Phaser.Scene
     create()
     {
 
+        this.gameOver = false;
+
         this.background = this.add.tileSprite(0, 0, 1722, 964, 'background');
         this.background.setOrigin(0, 0); 
         // Boden anpassen
