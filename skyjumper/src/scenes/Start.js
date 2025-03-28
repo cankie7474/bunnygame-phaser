@@ -234,7 +234,7 @@ export class Start extends Phaser.Scene
         this.score += 10;
         this.scoreText.setText('Score: ' + this.score);
 
-        // 🔥 Tempo erhöhen bei jedem 200. Punkt
+        // Tempo erhöhen bei jedem 100. Punkt
         if (this.score % 100 === 0) {
             this.speedFactor *= 1.2;
             console.log(`Tempo erhöht auf ${this.speedFactor}`);
@@ -289,9 +289,4 @@ export class Start extends Phaser.Scene
             this.player.anims.play('godown', true);
         }
     }
-
-    
-
-    
-
 }
