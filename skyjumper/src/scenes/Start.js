@@ -143,11 +143,11 @@ export class Start extends Phaser.Scene
         if (lastPlatformY > 700){
             randomHeight = Phaser.Math.Between(lastPlatformY - 200, 700);
         }
-        else if (lastPlatformY < 200){
+        else if (lastPlatformY < 300){
             randomHeight = Phaser.Math.Between(lastPlatformY, lastPlatformY + 200);
         }
         else {
-            randomHeight = Phaser.Math.Between(lastPlatformY - 200, lastPlatformY + 200);
+            randomHeight = Phaser.Math.Between(lastPlatformY - 150, lastPlatformY + 200);
         }
         
 
@@ -231,7 +231,7 @@ export class Start extends Phaser.Scene
         this.scoreText.setText('Score: ' + this.score);
 
         // 🔥 Tempo erhöhen bei jedem 200. Punkt
-        if (this.score % 10 === 0) {
+        if (this.score % 100 === 0) {
             this.speedFactor *= 1.2;
             console.log(`Tempo erhöht auf ${this.speedFactor}`);
         }
