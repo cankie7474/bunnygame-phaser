@@ -44,6 +44,10 @@ export class Start extends Phaser.Scene
     {
 
         this.gameOver = false;
+        this.score = 0;
+        this.speedFactor = 1;
+        this.scoreText = this.add.text(16, 16, 'Score: 0', {fontSize: '32px', fill: '#000'});
+                    
 
         this.background = this.add.tileSprite(0, 0, 1722, 964, 'background');
         this.background.setOrigin(0, 0); 
@@ -184,7 +188,7 @@ export class Start extends Phaser.Scene
     }
 
 
-handleGameOver() {
+    handleGameOver() {
     if (this.gameOver) return;
     console.log('Game Over');
     this.gameOver = true;
