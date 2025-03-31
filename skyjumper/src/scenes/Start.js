@@ -14,6 +14,8 @@ export class Start extends Phaser.Scene
     gameOverText;
     highscore = 0;
     speedFactor = 1;
+    lives = 3;
+    livesText;
 
     
 
@@ -37,6 +39,7 @@ export class Start extends Phaser.Scene
         this.load.image('smallground', 'assets/Environment/ground_grass_small.png')
         this.load.image('brokenground', 'assets/Environment/ground_grass_small_broken.png')
         this.load.image('carrot', 'assets/Items/carrot_gold.png')
+        this.load.image('spike', 'assets/Environment/spike_top.png')
         
     }
 
@@ -83,6 +86,7 @@ export class Start extends Phaser.Scene
         this.player = this.physics.add.sprite(350, 350, 'bunny');
         this.player.setScale(0.5);
         this.player.setCollideWorldBounds(true);
+        
 
         // add collider
         this.physics.add.collider(this.player, this.platforms);
@@ -131,9 +135,19 @@ export class Start extends Phaser.Scene
         this.physics.add.overlap(this.player, this.carrots, this.collectCarrots, null, this);
         this.scoreText = this.add.text(16, 16, 'Score: 0', {fontSize: '32px', fill: '#000'});
 
+        this.livesText = this.add.text(16, 56, 'Leben: 3', { fontSize: '32px', fill: '#000' });
+
+        this.spikes = this.physics.add.group({
+        allowGravity: false,
+        immovable: true
+        });
+
+        this.physics.add.overlap(this.player, this.spikes, this.hitSpike, null, this);  
+
     }
 
     createGround() {
+        
 
         if (this.platforms.getChildren().length >= this.maxPlatforms) {
             return; // Wenn bereits 3 Plattformen existieren, nichts tun
@@ -187,6 +201,20 @@ export class Start extends Phaser.Scene
             const carrot = this.carrots.create(platform.x, platform.y - 150, 'carrot');
             carrot.setScale(0.75); // falls zu groß
         }
+
+        platform = this.physics.add.sprite(randomX, randomHeight, 'ground');
+        platform.body.setImmovable(true);
+        platform.body.allowGravity = false;
+        this.platforms.add(platform);
+        
+        if (Phaser.Math.Between(0, 100) < 30) { // 30 % Chance
+        const spike = this.spikes.create(platform.x, platform.y - 40, 'spike');
+        spike.setScale(2);
+        spike.setDepth(1); // über der Plattform
+        spike.platformRef = platform; // Verbindung der Plattform
+
+        console.log('Spike gespawnt bei:', platform.x, platform.y - 40);
+}
 
 
     }
@@ -250,6 +278,19 @@ export class Start extends Phaser.Scene
         // Alle Plattformen bewegen
         this.platforms.getChildren().forEach(function(ground) {
             ground.x -= 3 * this.speedFactor; // Beweg die Böden nach links
+
+        this.spikes.getChildren().forEach(function(spike) {
+    if (spike.platformRef) {
+        spike.x = spike.platformRef.x;
+        spike.y = spike.platformRef.y - 40;
+    } else {
+        spike.x -= 3 * this.speedFactor;
+    }
+
+    if (spike.x < -spike.width) {
+        spike.destroy();
+    }
+}, this);
 
         // Wenn der Boden aus dem Bildschirm verschwindet, erstell einen neuen Boden
         if (ground.x < -ground.width) {
