@@ -147,75 +147,53 @@ export class Start extends Phaser.Scene
     }
 
     createGround() {
+    if (this.platforms.getChildren().length >= this.maxPlatforms) return;   
+
+    // Y-Position berechnen
+    let lastPlatformY = this.platforms.getChildren().length > 0 
+        ? this.platforms.getChildren().at(-1).y
+        : 0;
+
+    let randomHeight = Phaser.Math.Between(
+        Math.max(100, lastPlatformY - 150),
+        Math.min(800, lastPlatformY + 200)
+    );
+
+    // X-Position berechnen
+    let lastPlatformX = this.platforms.getChildren().length > 0 
+        ? this.platforms.getChildren().at(-1).x
+        : 0;
+
+    let randomX = Phaser.Math.Between(
+        lastPlatformX + 600,
+        lastPlatformX + 1000
+    );
+
+    // ✅ Plattform erzeugen
+    const platform = this.physics.add.sprite(randomX, randomHeight, 'ground');
+    platform.body.setImmovable(true);
+    platform.body.allowGravity = false;
+    this.platforms.add(platform);
+
+    this.platformCounter++;
+
+    // 🥕 Karotte drauf
+    if (this.platformCounter % 3 === 0) {
+        const carrot = this.carrots.create(platform.x, platform.y - 150, 'carrot');
+        carrot.setScale(0.75);
+    }
+
+    // 🧱 Spike drauf
+    if (Phaser.Math.Between(0, 100) < 30) {
+        const spike = this.spikes.create(platform.x, platform.y - platform.displayHeight / 2 - 12, 'spike');
+        spike.setScale(0.8);
+        spike.setDepth(1);
+        spike.platformRef = platform;
+
+        console.log('Spike gespawnt bei:', spike.x, spike.y);
+    }        
+
         
-
-        if (this.platforms.getChildren().length >= this.maxPlatforms) {
-            return; // Wenn bereits 3 Plattformen existieren, nichts tun
-        }
-        
-        let lastPlatformY = this.platforms.getChildren().length > 0 
-                        ? this.platforms.getChildren()[this.platforms.getChildren().length - 1].y
-                        :0;
-
-        let randomHeight = 0;
-        if (lastPlatformY > 700){
-            randomHeight = Phaser.Math.Between(lastPlatformY - 200, 700);
-        }
-        else if (lastPlatformY < 300){
-            randomHeight = Phaser.Math.Between(lastPlatformY, lastPlatformY + 200);
-        }
-        else {
-            randomHeight = Phaser.Math.Between(lastPlatformY - 150, lastPlatformY + 200);
-        }
-        
-
-
-        // Wenn keine Plattformen existieren, setze die erste Plattform zufällig
-        let lastPlatformX = this.platforms.getChildren().length > 0 
-                        ? this.platforms.getChildren()[this.platforms.getChildren().length - 1].x
-                        : 0; // Wenn keine Plattform existiert, beginne bei 0
-
-        
-
-        let randomX = 0;
-        if (this.platforms.getChildren().length < 2){
-            randomX = Phaser.Math.Between(lastPlatformX + 450, 2000);
-        }
-        else{
-            randomX = Phaser.Math.Between(lastPlatformX + 900, 2000);
-        }
-        
-
-        // Erstelle Boden auf der rechten Seite des Bildschirms
-        const platform = this.add.sprite(randomX, randomHeight, 'ground');
-        this.physics.add.existing(platform);
-        
-        // Füge den Boden der Gruppe hinzu
-        this.platforms.add(platform);
-
-        
-        this.platformCounter++;
-
-        // Bei jeder 5. Plattform Karotte erzeugen
-        if (this.platformCounter % 3 === 0) {
-            const carrot = this.carrots.create(platform.x, platform.y - 150, 'carrot');
-            carrot.setScale(0.75); // falls zu groß
-        }
-
-        platform = this.physics.add.sprite(randomX, randomHeight, 'ground');
-        platform.body.setImmovable(true);
-        platform.body.allowGravity = false;
-        this.platforms.add(platform);
-        
-        if (Phaser.Math.Between(0, 100) < 30) { // 30 % Chance
-        const spike = this.spikes.create(platform.x, platform.y - 40, 'spike');
-        spike.setScale(2);
-        spike.setDepth(1); // über der Plattform
-        spike.platformRef = platform; // Verbindung der Plattform
-
-        console.log('Spike gespawnt bei:', platform.x, platform.y - 40);
-}
-
 
     }
 
@@ -272,63 +250,64 @@ export class Start extends Phaser.Scene
 
 
     update() {
-        // Hintergrund bewegen
-        this.background.tilePositionX += 1 * this.speedFactor;
+    // Hintergrund bewegen
+    this.background.tilePositionX += 1 * this.speedFactor;
 
-        // Alle Plattformen bewegen
-        this.platforms.getChildren().forEach(function(ground) {
-            ground.x -= 3 * this.speedFactor; // Beweg die Böden nach links
+    // ✅ Spikes bewegen
+    this.spikes.getChildren().forEach(function(spike) {
+        if (spike.platformRef) {
+            spike.x = spike.platformRef.x;
+            spike.y = spike.platformRef.y - 40;
+        } else {
+            spike.x -= 3 * this.speedFactor;
+        }
 
-        this.spikes.getChildren().forEach(function(spike) {
-    if (spike.platformRef) {
-        spike.x = spike.platformRef.x;
-        spike.y = spike.platformRef.y - 40;
-    } else {
-        spike.x -= 3 * this.speedFactor;
-    }
+        if (spike.x < -spike.width) {
+            spike.destroy();
+        }
+    }, this);
 
-    if (spike.x < -spike.width) {
-        spike.destroy();
-    }
-}, this);
+    // ✅ Plattformen bewegen & ggf. ersetzen
+    this.platforms.getChildren().forEach(function(ground) {
+        ground.x -= 3 * this.speedFactor;
 
-        // Wenn der Boden aus dem Bildschirm verschwindet, erstell einen neuen Boden
         if (ground.x < -ground.width) {
-            // Zerstöre den Boden und erstelle einen neuen Boden mit einer zufälligen Höhe
             ground.destroy();
-            this.createGround();  // Erstelle einen neuen Boden am rechten Rand
+            this.createGround();
         }
-        }, this);  // Achte darauf, dass der Kontext korrekt gesetzt wird
+    }, this);
 
-        // karotte mitbewegen und despawnen
-        this.carrots.getChildren().forEach(function(carrot) {
-            carrot.x -= 3 * this.speedFactor;
+    // ✅ Karotten bewegen
+    this.carrots.getChildren().forEach(function(carrot) {
+        carrot.x -= 3 * this.speedFactor;
 
-            if (carrot.x < -carrot.width) {
+        if (carrot.x < -carrot.width) {
             carrot.destroy();
-            }
-        }, this);
+        }
+    }, this);
 
-        if  (this.cursors.right.isDown){
-            this.player.setVelocityX(160);
-            this.player.anims.play('right', true);
-            
-        }
-        else if (this.cursors.left.isDown){
-            this.player.setVelocityX(-160);
-            this.player.anims.play('left', true);
-        }
-        else{
-            this.player.setVelocityX(0);
-            this.player.anims.play('turns', true);
-        }
-        if (this.cursors.up.isDown && this.player.body.blocked.down){
-            this.player.setVelocityY(-400);
-            this.player.anims.play('jump', true);
-        }
-        if (this.cursors.down.isDown){
-            this.player.setVelocityY(400);
-            this.player.anims.play('godown', true);
-        }
+    // ✅ Steuerung
+    if (this.cursors.right.isDown) {
+        this.player.setVelocityX(160);
+        this.player.anims.play('right', true);
     }
+    else if (this.cursors.left.isDown) {
+        this.player.setVelocityX(-160);
+        this.player.anims.play('left', true);
+    }
+    else {
+        this.player.setVelocityX(0);
+        this.player.anims.play('turns', true);
+    }
+
+    if (this.cursors.up.isDown && this.player.body.blocked.down) {
+        this.player.setVelocityY(-400);
+        this.player.anims.play('jump', true);
+    }
+
+    if (this.cursors.down.isDown) {
+        this.player.setVelocityY(400);
+        this.player.anims.play('godown', true);
+    }
+}
 }
