@@ -37,11 +37,17 @@ export class Start extends Phaser.Scene
         this.load.image('smallground', 'assets/Environment/ground_grass_small.png')
         this.load.image('brokenground', 'assets/Environment/ground_grass_small_broken.png')
         this.load.image('carrot', 'assets/Items/carrot_gold.png')
-        
+        this.load.audio('collect', 'assets/Audio/collect.mp3')
+        this.load.audio('jump', 'assets/Audio/jump.mp3')
+        this.load.audio('speedfactor', 'assets/Audio/speedfactor.mp3')
+        this.load.audio('backgroundsong', 'assets/Audio/backgroundsong.mp3')
     }
 
     create()
     {
+        this.music = this.sound.add('backgroundsong');
+        this.music.setLoop(true); // Wiederholt sich immer
+        this.music.play();
 
         this.gameOver = false;
         this.score = 0;
@@ -287,6 +293,7 @@ export class Start extends Phaser.Scene
         if (this.cursors.up.isDown && this.player.body.blocked.down){
             this.player.setVelocityY(-400);
             this.player.anims.play('jump', true);
+            this.sound.play('jump');
         }
         if (this.cursors.down.isDown){
             this.player.setVelocityY(400);
