@@ -14,6 +14,11 @@ export class Start extends Phaser.Scene
     gameOverText;
     highscore = 0;
     speedFactor = 1;
+    speedFactorText;
+    powerUps;
+    flyingEnabled = false;
+    flyTimer = null;
+    flyText;
 
     
 
@@ -41,6 +46,8 @@ export class Start extends Phaser.Scene
         this.load.audio('jump', 'assets/Audio/jump.mp3')
         this.load.audio('speedfactor', 'assets/Audio/speedfactor.mp3')
         this.load.audio('backgroundsong', 'assets/Audio/backgroundsong.mp3')
+        this.load.image('powerup', 'assets/Items/powerup_wings.png');
+        
     }
 
     create()
@@ -77,12 +84,6 @@ export class Start extends Phaser.Scene
         // In create()
         this.deathZone = this.physics.add.staticGroup();
         this.deathZone.create(400, 982, 'ground').setScale(10, 1).refreshBody();
-
-
-        
-
-
-
         
 
         // add player
@@ -136,6 +137,36 @@ export class Start extends Phaser.Scene
         this.physics.add.collider(this.carrots, this.platforms);
         this.physics.add.overlap(this.player, this.carrots, this.collectCarrots, null, this);
         this.scoreText = this.add.text(16, 16, 'Score: 0', {fontSize: '32px', fill: '#000'});
+
+
+        this.powerUps = this.physics.add.group();
+        this.physics.add.overlap(this.player, this.powerUps, this.collectPowerUp, null, this);
+
+        this.spaceKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
+
+        this.time.addEvent({
+            delay: 10000,
+            callback: this.spawnPowerUp,
+            callbackScope: this,
+            loop: true
+        });
+
+        this.powerUpText = this.add.text(16, 60, '', {
+            fontSize: '24px',
+            fill: '#000',
+            padding: { x: 5, y: 5 }
+        });
+        this.powerUpText.setScrollFactor(0);
+        this.powerUpText.setVisible(false);
+
+        this.speedText = this.add.text(16, 100, '', {
+            fontSize: '28px',
+            fill: '#000',
+            padding: { x: 5, y: 5 },
+            stroke: '#ffffff',
+            strokeThickness: 2
+        });
+        this.speedText.setVisible(false);
 
     }
 
@@ -197,6 +228,43 @@ export class Start extends Phaser.Scene
 
     }
 
+    spawnPowerUp() {
+        const x = Phaser.Math.Between(1300, 1600); // zufällige X-Position
+        const powerUp = this.powerUps.create(x, 0, 'powerup');
+        powerUp.setVelocityY(100); // nach unten fallen
+        powerUp.setScale(0.75);
+    }
+
+    fly() {
+        this.flyingEnabled = false; // direkt deaktivieren, damit es nicht mehrmals geht
+
+        // Deaktiviere Schwerkraft
+        this.player.body.allowGravity = false;
+        this.player.setVelocityY(-200); 
+        this.player.anims.play('jump', true);
+
+        // Nach 3 Sekunden normalisieren
+        this.time.delayedCall(3000, () => {
+        this.player.body.allowGravity = true;
+        }, [], this);
+    }
+
+    collectPowerUp(player, powerUp) {
+    powerUp.destroy();
+    this.flyingEnabled = true;
+
+    this.powerUpText.setText('🕊️ Flügel aktiviert! 5 Sekunden Fliegen!');
+    this.powerUpText.setVisible(true);
+
+    if (this.flyTimer) this.flyTimer.remove();
+
+    this.flyTimer = this.time.delayedCall(5000, () => {
+        this.flyingEnabled = false;
+        this.powerUpText.setVisible(false);
+        console.log('Power-Up ist abgelaufen');
+        }, [], this);
+    }
+
 
     handleGameOver() {
     if (this.gameOver) return;
@@ -205,9 +273,12 @@ export class Start extends Phaser.Scene
     if (this.score > this.highscore){
         this.highscore = this.score;
     }
+    
 
     this.physics.pause();
     this.player.anims.stop();
+    this.flyingEnabled = false;
+    this.flyTimer = null;
     this.player.setTint(0xff0000);
 
     const cam = this.cameras.main;
@@ -244,10 +315,18 @@ export class Start extends Phaser.Scene
         this.scoreText.setText('Score: ' + this.score);
 
 
-        //  Tempo erhöhen bei jedem 100. Punkt
         if (this.score % 50 === 0) {
             this.speedFactor *= 1.1;
             console.log(`Tempo erhöht auf ${this.speedFactor}`);
+
+            // 📢 Text anzeigen
+            this.speedText.setText('Tempo erhöht!');
+            this.speedText.setVisible(true);
+
+            // Nach 2 Sekunden wieder ausblenden
+            this.time.delayedCall(2000, () => {
+                this.speedText.setVisible(false);
+        }, [], this);
         }
     }
 
@@ -298,6 +377,13 @@ export class Start extends Phaser.Scene
         if (this.cursors.down.isDown){
             this.player.setVelocityY(400);
             this.player.anims.play('godown', true);
+        }
+        if (this.spaceKey.isDown && this.flyingEnabled) {
+            this.player.body.allowGravity = false;
+            this.player.setVelocityY(-200); 
+            this.player.anims.play('jump', true);
+        } else {
+            this.player.body.allowGravity = true;
         }
     }
 }
