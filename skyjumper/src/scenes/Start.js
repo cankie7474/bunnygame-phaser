@@ -14,6 +14,9 @@ export class Start extends Phaser.Scene
     gameOverText;
     highscore = 0;
     speedFactor = 1;
+    powerUps;
+    flyingEnabled = false;
+    flyTimer = null;
 
     
 
@@ -37,6 +40,7 @@ export class Start extends Phaser.Scene
         this.load.image('smallground', 'assets/Environment/ground_grass_small.png')
         this.load.image('brokenground', 'assets/Environment/ground_grass_small_broken.png')
         this.load.image('carrot', 'assets/Items/carrot_gold.png')
+        this.load.image('powerup', 'assets/Items/powerup_wings.png');
         
     }
 
@@ -71,12 +75,6 @@ export class Start extends Phaser.Scene
         // In create()
         this.deathZone = this.physics.add.staticGroup();
         this.deathZone.create(400, 982, 'ground').setScale(10, 1).refreshBody();
-
-
-        
-
-
-
         
 
         // add player
@@ -131,6 +129,18 @@ export class Start extends Phaser.Scene
         this.physics.add.overlap(this.player, this.carrots, this.collectCarrots, null, this);
         this.scoreText = this.add.text(16, 16, 'Score: 0', {fontSize: '32px', fill: '#000'});
 
+
+        this.powerUps = this.physics.add.group();
+        this.physics.add.overlap(this.player, this.powerUps, this.collectPowerUp, null, this);
+
+        this.spaceKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
+
+        this.time.addEvent({
+            delay: 10000,
+            callback: this.spawnPowerUp,
+            callbackScope: this,
+            loop: true
+        });
     }
 
     createGround() {
@@ -191,6 +201,43 @@ export class Start extends Phaser.Scene
 
     }
 
+    spawnPowerUp() {
+        const x = Phaser.Math.Between(1300, 1600); // zufällige X-Position
+        const powerUp = this.powerUps.create(x, 0, 'powerup');
+        powerUp.setVelocityY(100); // nach unten fallen
+        powerUp.setScale(0.5);
+    }
+
+    fly() {
+        this.flyingEnabled = false; // direkt deaktivieren, damit es nicht mehrmals geht
+
+        // Deaktiviere Schwerkraft
+        this.player.body.allowGravity = false;
+        this.player.setVelocityY(-200); // sanftes Schweben
+        this.player.anims.play('jump', true);
+
+        // Nach 3 Sekunden normalisieren
+        this.time.delayedCall(3000, () => {
+        this.player.body.allowGravity = true;
+        }, [], this);
+    }
+
+    collectPowerUp(player, powerUp) {
+        powerUp.destroy();
+        this.flyingEnabled = true;
+
+        // Optional Feedback
+        console.log('Power-Up eingesammelt! Drücke Leertaste zum Fliegen.');
+
+        // Setze Timer, der das Powerup nach 10 Sekunden deaktiviert, wenn es nicht genutzt wurde
+        if (this.flyTimer) this.flyTimer.remove();
+
+        this.flyTimer = this.time.delayedCall(5000, () => {
+            this.flyingEnabled = false;
+            console.log('Power-Up ist abgelaufen');
+        }, [], this);
+    }
+
 
     handleGameOver() {
     if (this.gameOver) return;
@@ -199,6 +246,7 @@ export class Start extends Phaser.Scene
     if (this.score > this.highscore){
         this.highscore = this.score;
     }
+    
 
     this.physics.pause();
     this.player.anims.stop();
@@ -291,6 +339,13 @@ export class Start extends Phaser.Scene
         if (this.cursors.down.isDown){
             this.player.setVelocityY(400);
             this.player.anims.play('godown', true);
+        }
+        if (this.spaceKey.isDown && this.flyingEnabled) {
+            this.player.body.allowGravity = false;
+            this.player.setVelocityY(-200); 
+            this.player.anims.play('jump', true);
+        } else {
+            this.player.body.allowGravity = true;
         }
     }
 }
