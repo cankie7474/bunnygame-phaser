@@ -14,9 +14,11 @@ export class Start extends Phaser.Scene
     gameOverText;
     highscore = 0;
     speedFactor = 1;
+    speedFactorText;
     powerUps;
     flyingEnabled = false;
     flyTimer = null;
+    flyText;
 
     
 
@@ -141,6 +143,24 @@ export class Start extends Phaser.Scene
             callbackScope: this,
             loop: true
         });
+
+        this.powerUpText = this.add.text(16, 60, '', {
+            fontSize: '24px',
+            fill: '#000',
+            padding: { x: 5, y: 5 }
+        });
+        this.powerUpText.setScrollFactor(0);
+        this.powerUpText.setVisible(false);
+
+        this.speedText = this.add.text(16, 100, '', {
+            fontSize: '28px',
+            fill: '#000',
+            padding: { x: 5, y: 5 },
+            stroke: '#ffffff',
+            strokeThickness: 2
+        });
+        this.speedText.setVisible(false);
+
     }
 
     createGround() {
@@ -205,7 +225,7 @@ export class Start extends Phaser.Scene
         const x = Phaser.Math.Between(1300, 1600); // zufällige X-Position
         const powerUp = this.powerUps.create(x, 0, 'powerup');
         powerUp.setVelocityY(100); // nach unten fallen
-        powerUp.setScale(0.5);
+        powerUp.setScale(0.75);
     }
 
     fly() {
@@ -213,7 +233,7 @@ export class Start extends Phaser.Scene
 
         // Deaktiviere Schwerkraft
         this.player.body.allowGravity = false;
-        this.player.setVelocityY(-200); // sanftes Schweben
+        this.player.setVelocityY(-200); 
         this.player.anims.play('jump', true);
 
         // Nach 3 Sekunden normalisieren
@@ -223,18 +243,18 @@ export class Start extends Phaser.Scene
     }
 
     collectPowerUp(player, powerUp) {
-        powerUp.destroy();
-        this.flyingEnabled = true;
+    powerUp.destroy();
+    this.flyingEnabled = true;
 
-        // Optional Feedback
-        console.log('Power-Up eingesammelt! Drücke Leertaste zum Fliegen.');
+    this.powerUpText.setText('🕊️ Flügel aktiviert! 5 Sekunden Fliegen!');
+    this.powerUpText.setVisible(true);
 
-        // Setze Timer, der das Powerup nach 10 Sekunden deaktiviert, wenn es nicht genutzt wurde
-        if (this.flyTimer) this.flyTimer.remove();
+    if (this.flyTimer) this.flyTimer.remove();
 
-        this.flyTimer = this.time.delayedCall(5000, () => {
-            this.flyingEnabled = false;
-            console.log('Power-Up ist abgelaufen');
+    this.flyTimer = this.time.delayedCall(5000, () => {
+        this.flyingEnabled = false;
+        this.powerUpText.setVisible(false);
+        console.log('Power-Up ist abgelaufen');
         }, [], this);
     }
 
@@ -250,6 +270,8 @@ export class Start extends Phaser.Scene
 
     this.physics.pause();
     this.player.anims.stop();
+    this.flyingEnabled = false;
+    this.flyTimer = null;
     this.player.setTint(0xff0000);
 
     const cam = this.cameras.main;
@@ -286,10 +308,18 @@ export class Start extends Phaser.Scene
         this.scoreText.setText('Score: ' + this.score);
 
 
-        //  Tempo erhöhen bei jedem 100. Punkt
         if (this.score % 50 === 0) {
             this.speedFactor *= 1.1;
             console.log(`Tempo erhöht auf ${this.speedFactor}`);
+
+            // 📢 Text anzeigen
+            this.speedText.setText('Tempo erhöht!');
+            this.speedText.setVisible(true);
+
+            // Nach 2 Sekunden wieder ausblenden
+            this.time.delayedCall(2000, () => {
+                this.speedText.setVisible(false);
+        }, [], this);
         }
     }
 
