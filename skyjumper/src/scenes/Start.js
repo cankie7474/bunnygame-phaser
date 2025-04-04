@@ -40,6 +40,7 @@ export class Start extends Phaser.Scene
         this.load.image('brokenground', 'assets/Environment/ground_grass_small_broken.png')
         this.load.image('carrot', 'assets/Items/carrot_gold.png')
         this.load.image('spike', 'assets/Environment/spike_top.png')
+        this.load.image('lava', 'assets/Environment/lavaend.png')
         
     }
 
@@ -184,7 +185,7 @@ export class Start extends Phaser.Scene
     }
 
     // 🧱 Spike drauf
-    if (Phaser.Math.Between(0, 100) < 30) {
+    if (Phaser.Math.Between(0, 100) < 80) {
         const spike = this.spikes.create(platform.x, platform.y - platform.displayHeight / 2 - 12, 'spike');
         spike.setScale(0.8);
         spike.setDepth(1);
