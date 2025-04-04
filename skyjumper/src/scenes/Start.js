@@ -196,6 +196,9 @@ export class Start extends Phaser.Scene
     if (this.gameOver) return;
     console.log('Game Over');
     this.gameOver = true;
+    if (this.score > this.highscore){
+        this.highscore = this.score;
+    }
 
     this.physics.pause();
     this.player.anims.stop();
