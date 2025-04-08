@@ -1,5 +1,6 @@
 import { Start } from './scenes/Start.js';
 import { Startgame } from './scenes/Startgame.js';
+import { StartHard } from './scenes/StartHard.js';
 
 const config = {
     type: Phaser.AUTO,
@@ -7,7 +8,7 @@ const config = {
     parent: 'game-container',
     width: 1722,
     height: 964,
-    scene: [Startgame, Start],
+    scene: [Startgame, Start, StartHard],
     physics:{
         default: 'arcade',
         arcade: {

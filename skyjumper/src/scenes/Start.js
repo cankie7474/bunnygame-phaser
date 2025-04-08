@@ -304,6 +304,11 @@ export class Start extends Phaser.Scene
     this.input.keyboard.once('keydown-R', () => {
         this.scene.restart();
     });
+
+    this.input.keyboard.on('keydown-M', () => {
+    this.music?.stop(); // Musik beenden (falls aktiv)
+    this.scene.start('Startgame'); // zurück zum Hauptmenü
+});
 }
 
 

@@ -4,37 +4,36 @@ export class Startgame extends Phaser.Scene {
     }
 
     preload() {
-        // Hier kannst du Grafiken und Ressourcen für das Startmenü laden
-        this.load.image('button', 'assets/Enemies/cloud.png'); // Beispiel für einen Button
+        this.load.image('button', 'assets/Enemies/cloud.png');
         this.load.image('background', 'assets/Background/background.jpg');
     }
 
-      startGame() {
-        console.log('Das Spiel wird gestartet...');
-        this.scene.start('Start'); // Wechselt zur Spielszene
-    }
-
     create() {
-
         this.background = this.add.tileSprite(860, 482, 0, 0, 'background');
+        this.add.text(860, 150, 'Willkommen zum Spiel!', { fontSize: '32px', fill: '#000' }).setOrigin(0.5);
 
-        // Hintergrundtext für das Menü
-        this.add.text(860, 200, 'Willkommen zum Spiel!', { fontSize: '32px', fill: '#000' }).setOrigin(0.5);
-
-        // Start-Button hinzufügen
-        let startButton = this.add.sprite(860, 482, 'button').setInteractive();
-
-        // Klick- oder Touch-Ereignis für den Start-Button
-        startButton.on('pointerdown', () => {
-            this.startGame();
+        // Normal Mode Button
+        let normalButton = this.add.sprite(860, 400, 'button').setInteractive();
+        this.add.text(860, 400, 'Normal Mode', { fontSize: '24px', fill: '#000' }).setOrigin(0.5);
+        normalButton.on('pointerdown', () => {
+            this.scene.start('Start'); // Start.js
         });
 
-        // Text für den Start-Button
-        this.add.text(860, 482, 'Start', { fontSize: '24px', fill: '#000' }).setOrigin(0.5);
+        // Hard Mode Button
+        let hardButton = this.add.sprite(860, 550, 'button').setInteractive();
+        this.add.text(860, 550, 'Hard Mode', { fontSize: '24px', fill: '#000' }).setOrigin(0.5);
+        hardButton.on('pointerdown', () => {
+            this.scene.start('StartHard'); // StartHard.js
+        });
 
-        // Drücke eine Taste, um das Spiel zu starten
+        // ENTER = Normal Mode
         this.input.keyboard.on('keydown-ENTER', () => {
-            this.startGame();
+            this.scene.start('Start');
+        });
+
+        // H = Hard Mode
+        this.input.keyboard.on('keydown-H', () => {
+            this.scene.start('StartHard');
         });
     }
 }
