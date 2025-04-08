@@ -10,7 +10,7 @@ export class Startgame extends Phaser.Scene {
 
     create() {
         this.background = this.add.tileSprite(860, 482, 0, 0, 'background');
-        this.add.text(860, 150, 'Willkommen zum Spiel!', { fontSize: '32px', fill: '#000' }).setOrigin(0.5);
+        this.add.text(860, 150, 'Willkommen zum Spiel!', { fontSize: '48px', fill: '#000' }).setOrigin(0.5);
 
         // Normal Mode Button
         let normalButton = this.add.sprite(860, 400, 'button').setInteractive();

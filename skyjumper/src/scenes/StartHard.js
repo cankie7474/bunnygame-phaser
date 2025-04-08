@@ -295,14 +295,19 @@ export class StartHard extends Phaser.Scene
 
     // Weißer Text drüber
     this.gameOverText = this.add.text(
-        cam.scrollX + cam.width / 2,
-        cam.scrollY + cam.height / 2,
-        `Game Over\n\nScore: ${this.score}\nHighscore: ${this.highscore}\n\nDrücke R zum Neustart`,
-        { fontSize: '32px', fill: '#fff', align: 'center' }
+    cam.scrollX + cam.width / 2,
+    cam.scrollY + cam.height / 2,
+    `Game Over\n\nScore: ${this.score}\nHighscore: ${this.highscore}\n\nDrücke R zum Neustart\n\nDrücke M für das Menü`,
+    { fontSize: '32px', fill: '#fff', align: 'center' }
     ).setOrigin(0.5);
 
     this.input.keyboard.once('keydown-R', () => {
         this.scene.restart();
+    });
+
+    this.input.keyboard.on('keydown-M', () => {
+    this.music?.stop(); // Musik beenden (falls aktiv)
+    this.scene.start('Startgame'); // zurück zum Hauptmenü
     });
 }
 
