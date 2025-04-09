@@ -1,5 +1,4 @@
-export class StartHard extends Phaser.Scene
-{
+export class StartHard extends Phaser.Scene {
     platforms;
     cursors;
     player;
@@ -20,38 +19,29 @@ export class StartHard extends Phaser.Scene
     flyTimer = null;
     flyText;
 
-    
-
-
-    constructor()
-    {
+    constructor() {
         super('StartHard');
     }
 
-    preload()
-    {
+    preload() {
         this.load.image('background', 'assets/Background/background.jpg');
         this.load.spritesheet('bunny', 'assets/bunny_spreadsheet.png', {
             frameWidth: 120,
             frameHeight: 207
-
-
         });
-        
-        this.load.image('ground', 'assets/Environment/ground_grass.png')
-        this.load.image('smallground', 'assets/Environment/ground_grass_small.png')
-        this.load.image('brokenground', 'assets/Environment/ground_grass_small_broken.png')
-        this.load.image('carrot', 'assets/Items/carrot_gold.png')
-        this.load.audio('collect', 'assets/Audio/collect.mp3')
-        this.load.audio('jump', 'assets/Audio/jump.mp3')
-        this.load.audio('speedfactor', 'assets/Audio/speedfactor.mp3')
-        this.load.audio('backgroundsong', 'assets/Audio/backgroundsong.mp3')
+        this.load.image('ground', 'assets/Environment/ground_grass.png');
+        this.load.image('smallground', 'assets/Environment/ground_grass_small.png');
+        this.load.image('brokenground', 'assets/Environment/ground_grass_small_broken.png');
+        this.load.image('carrot', 'assets/Items/carrot_gold.png');
+        this.load.audio('collect', 'assets/Audio/collect.mp3');
+        this.load.audio('jump', 'assets/Audio/jump.mp3');
+        this.load.audio('speedfactor', 'assets/Audio/speedfactor.mp3');
+        this.load.audio('backgroundsong', 'assets/Audio/backgroundsong.mp3');
         this.load.image('powerup', 'assets/Items/powerup_wings.png');
-        
+        this.load.image('spike', 'assets/Environment/spike_top.png');
     }
 
-    create()
-    {
+    create() {
         this.music = this.sound.add('backgroundsong');
         this.music.setLoop(true); // Wiederholt sich immer
         this.music.play();
@@ -59,32 +49,29 @@ export class StartHard extends Phaser.Scene
         this.gameOver = false;
         this.score = 0;
         this.speedFactor = 2.5;
-        this.scoreText = this.add.text(16, 16, 'Score: 0', {fontSize: '32px', fill: '#000'});
-                    
+        this.scoreText = this.add.text(16, 16, 'Score: 0', { fontSize: '32px', fill: '#000' });
 
         this.background = this.add.tileSprite(0, 0, 1722, 964, 'background');
-        this.background.setOrigin(0, 0); 
+        this.background.setOrigin(0, 0);
+
         // Boden anpassen
         this.platforms = this.physics.add.group({
             immovable: true, // Alle Plattformen sind unbeweglich
             allowGravity: false // Keine Schwerkraft auf den Plattformen
         });
-       ;
 
         this.platforms.create(350, 450, 'ground');
         this.platforms.create(1200, 400, 'ground');
         this.platforms.create(1800, 600, 'ground');
 
-
         for (let i = 0; i < this.maxPlatforms; i++) {
             this.createGround();
         }
-        
-      
+
+
         // In create()
         this.deathZone = this.physics.add.staticGroup();
         this.deathZone.create(400, 982, 'ground').setScale(10, 1).refreshBody();
-        
 
         // add player
         this.player = this.physics.add.sprite(350, 350, 'bunny');
@@ -93,9 +80,7 @@ export class StartHard extends Phaser.Scene
 
         // add collider
         this.physics.add.collider(this.player, this.platforms);
-
         this.physics.add.collider(this.player, this.deathZone, this.handleGameOver, null, this);
-
 
         this.anims.create({
             key: 'left',
@@ -112,32 +97,37 @@ export class StartHard extends Phaser.Scene
         });
         this.anims.create({
             key: 'turns',
-            frames: [{key: 'bunny', frame: 0}]
+            frames: [{ key: 'bunny', frame: 0 }]
         });
         this.anims.create({
             key: 'jump',
-            frames: [{key: 'bunny', frame: 5}]
+            frames: [{ key: 'bunny', frame: 5 }]
         });
         this.anims.create({
             key: 'godown',
-            frames: [{key: 'bunny', frame: 5}]
+            frames: [{ key: 'bunny', frame: 5 }]
         });
-        
 
-        
         this.cursors = this.input.keyboard.createCursorKeys();
 
         this.carrots = this.add.group({
             allowGravity: false
-        }); // Gruppe der carrots definiert
-       
+        });
 
         this.carrots = this.physics.add.group();
 
         this.physics.add.collider(this.carrots, this.platforms);
         this.physics.add.overlap(this.player, this.carrots, this.collectCarrots, null, this);
-        this.scoreText = this.add.text(16, 16, 'Score: 0', {fontSize: '32px', fill: '#000'});
 
+
+        this.spikes = this.physics.add.group({
+            allowGravity: false,
+            immovable: true
+        });
+        this.physics.add.overlap(this.player, this.spikes, this.hitSpike, null, this);
+
+        
+        this.scoreText = this.add.text(16, 16, 'Score: 0', { fontSize: '32px', fill: '#000' });
 
         this.powerUps = this.physics.add.group();
         this.physics.add.overlap(this.player, this.powerUps, this.collectPowerUp, null, this);
@@ -167,56 +157,45 @@ export class StartHard extends Phaser.Scene
             strokeThickness: 2
         });
         this.speedText.setVisible(false);
-
     }
 
     createGround() {
-
         if (this.platforms.getChildren().length >= this.maxPlatforms) {
             return; // Wenn bereits 3 Plattformen existieren, nichts tun
         }
-        
-        let lastPlatformY = this.platforms.getChildren().length > 0 
-                        ? this.platforms.getChildren()[this.platforms.getChildren().length - 1].y
-                        :0;
+
+        let lastPlatformY = this.platforms.getChildren().length > 0
+            ? this.platforms.getChildren()[this.platforms.getChildren().length - 1].y
+            : 0;
 
         let randomHeight = 0;
-        if (lastPlatformY > 700){
+        if (lastPlatformY > 700) {
             randomHeight = Phaser.Math.Between(lastPlatformY - 200, 700);
-        }
-        else if (lastPlatformY < 300){
+        } else if (lastPlatformY < 300) {
             randomHeight = Phaser.Math.Between(lastPlatformY, lastPlatformY + 200);
-        }
-        else {
+        } else {
             randomHeight = Phaser.Math.Between(lastPlatformY - 150, lastPlatformY + 200);
         }
-        
-
 
         // Wenn keine Plattformen existieren, setze die erste Plattform zufällig
-        let lastPlatformX = this.platforms.getChildren().length > 0 
-                        ? this.platforms.getChildren()[this.platforms.getChildren().length - 1].x
-                        : 0; // Wenn keine Plattform existiert, beginne bei 0
-
-        
+        let lastPlatformX = this.platforms.getChildren().length > 0
+            ? this.platforms.getChildren()[this.platforms.getChildren().length - 1].x
+            : 0; // Wenn keine Plattform existiert, beginne bei 0
 
         let randomX = 0;
-        if (this.platforms.getChildren().length < 2){
+        if (this.platforms.getChildren().length < 2) {
             randomX = Phaser.Math.Between(lastPlatformX + 450, 2000);
-        }
-        else{
+        } else {
             randomX = Phaser.Math.Between(lastPlatformX + 900, 2000);
         }
-        
 
         // Erstelle Boden auf der rechten Seite des Bildschirms
         const platform = this.add.sprite(randomX, randomHeight, 'ground');
         this.physics.add.existing(platform);
-        
+
         // Füge den Boden der Gruppe hinzu
         this.platforms.add(platform);
 
-        
         this.platformCounter++;
 
         // Bei jeder 5. Plattform Karotte erzeugen
@@ -225,7 +204,12 @@ export class StartHard extends Phaser.Scene
             carrot.setScale(0.75); // falls zu groß
         }
 
-
+        if (Phaser.Math.Between(0, 100) < 40) { // 40% Chance
+            const spike = this.spikes.create(platform.x, platform.y - platform.displayHeight / 2 - 12, 'spike');
+            spike.setScale(0.75);
+            spike.setDepth(1); // über der Plattform
+            spike.platformRef = platform; // Verknüpfung merken
+        }
     }
 
     spawnPowerUp() {
@@ -240,85 +224,80 @@ export class StartHard extends Phaser.Scene
 
         // Deaktiviere Schwerkraft
         this.player.body.allowGravity = false;
-        this.player.setVelocityY(-200); 
+        this.player.setVelocityY(-200);
         this.player.anims.play('jump', true);
 
         // Nach 3 Sekunden normalisieren
         this.time.delayedCall(3000, () => {
-        this.player.body.allowGravity = true;
+            this.player.body.allowGravity = true;
         }, [], this);
     }
 
     collectPowerUp(player, powerUp) {
-    powerUp.destroy();
-    this.flyingEnabled = true;
+        powerUp.destroy();
+        this.flyingEnabled = true;
 
-    this.powerUpText.setText('🕊️ Flügel aktiviert! 5 Sekunden Fliegen!');
-    this.powerUpText.setVisible(true);
+        this.powerUpText.setText('🕊️ Flügel aktiviert! 5 Sekunden Fliegen!');
+        this.powerUpText.setVisible(true);
 
-    if (this.flyTimer) this.flyTimer.remove();
+        if (this.flyTimer) this.flyTimer.remove();
 
-    this.flyTimer = this.time.delayedCall(5000, () => {
-        this.flyingEnabled = false;
-        this.powerUpText.setVisible(false);
-        console.log('Power-Up ist abgelaufen');
+        this.flyTimer = this.time.delayedCall(5000, () => {
+            this.flyingEnabled = false;
+            this.powerUpText.setVisible(false);
+            console.log('Power-Up ist abgelaufen');
         }, [], this);
     }
 
-
     handleGameOver() {
-    if (this.gameOver) return;
-    console.log('Game Over');
-    this.gameOver = true;
-    if (this.score > this.highscore){
-        this.highscore = this.score;
+        if (this.gameOver) return;
+
+        console.log('Game Over');
+        this.gameOver = true;
+        if (this.score > this.highscore) {
+            this.highscore = this.score;
+        }
+
+        this.physics.pause();
+        this.player.anims.stop();
+        this.flyingEnabled = false;
+        this.flyTimer = null;
+        this.player.setTint(0xff0000);
+
+        const cam = this.cameras.main;
+
+        // Einfacher dunkler Hintergrund
+        this.add.rectangle(
+            cam.scrollX + cam.width / 2,
+            cam.scrollY + cam.height / 2,
+            cam.width,
+            cam.height,
+            0x000000,
+            0.5
+        ).setOrigin(0.5);
+
+        // Weißer Text drüber
+        this.gameOverText = this.add.text(
+            cam.scrollX + cam.width / 2,
+            cam.scrollY + cam.height / 2,
+            `Game Over\n\nScore: ${this.score}\nHighscore: ${this.highscore}\n\nDrücke R zum Neustart\n\nDrücke M für das Menü`,
+            { fontSize: '32px', fill: '#fff', align: 'center' }
+        ).setOrigin(0.5);
+
+        this.input.keyboard.once('keydown-R', () => {
+            this.scene.restart();
+        });
+
+        this.input.keyboard.on('keydown-M', () => {
+            this.music?.stop(); // Musik beenden (falls aktiv)
+            this.scene.start('Startgame'); // zurück zum Hauptmenü
+        });
     }
-    
-
-    this.physics.pause();
-    this.player.anims.stop();
-    this.flyingEnabled = false;
-    this.flyTimer = null;
-    this.player.setTint(0xff0000);
-
-    const cam = this.cameras.main;
-
-    //  Einfacher dunkler Hintergrund
-    this.add.rectangle(
-        cam.scrollX + cam.width / 2,
-        cam.scrollY + cam.height / 2,
-        cam.width,
-        cam.height,
-        0x000000,
-        0.5
-    ).setOrigin(0.5);
-
-    // Weißer Text drüber
-    this.gameOverText = this.add.text(
-    cam.scrollX + cam.width / 2,
-    cam.scrollY + cam.height / 2,
-    `Game Over\n\nScore: ${this.score}\nHighscore: ${this.highscore}\n\nDrücke R zum Neustart\n\nDrücke M für das Menü`,
-    { fontSize: '32px', fill: '#fff', align: 'center' }
-    ).setOrigin(0.5);
-
-    this.input.keyboard.once('keydown-R', () => {
-        this.scene.restart();
-    });
-
-    this.input.keyboard.on('keydown-M', () => {
-    this.music?.stop(); // Musik beenden (falls aktiv)
-    this.scene.start('Startgame'); // zurück zum Hauptmenü
-    });
-}
-
-
 
     collectCarrots(player, carrot) {
         carrot.disableBody(true, true);
-    
         this.score += 10;
         this.scoreText.setText('Score: ' + this.score);
-
 
         if (this.score % 50 === 0) {
             this.speedFactor *= 1.1;
@@ -331,61 +310,85 @@ export class StartHard extends Phaser.Scene
             // Nach 2 Sekunden wieder ausblenden
             this.time.delayedCall(2000, () => {
                 this.speedText.setVisible(false);
-        }, [], this);
+            }, [], this);
         }
     }
 
+    hitSpike(player, spike) {
+        if (this.gameOver) return;
+
+        this.player.setTint(0xff0000);
+        this.physics.pause();
+        this.player.anims.stop();
+        // this.sound.play('sound'); // sound für schmerz noch einfügen
+        this.time.delayedCall(500, () => this.handleGameOver(), [], this);
+    }
 
     update() {
         // Hintergrund bewegen
         this.background.tilePositionX += 1 * this.speedFactor;
 
         // Alle Plattformen bewegen
-        this.platforms.getChildren().forEach(function(ground) {
+        this.platforms.getChildren().forEach(function (ground) {
             ground.x -= 3 * this.speedFactor; // Beweg die Böden nach links
 
-        // Wenn der Boden aus dem Bildschirm verschwindet, erstell einen neuen Boden
-        if (ground.x < -ground.width) {
-            // Zerstöre den Boden und erstelle einen neuen Boden mit einer zufälligen Höhe
-            ground.destroy();
-            this.createGround();  // Erstelle einen neuen Boden am rechten Rand
-        }
+            if (this.spikes && this.spikes.getChildren().length > 0) {
+                this.spikes.getChildren().forEach(function (spike) {
+                    if (spike.platformRef) {
+                        spike.x = spike.platformRef.x;
+                        spike.y = spike.platformRef.y - spike.displayHeight / 2 - 10;
+                    } else {
+                        spike.x -= 3 * this.speedFactor;
+                    }
+
+                    if (spike.x < -spike.width) {
+                        spike.destroy();
+                    }
+                }, this);
+            }
+
+            // Wenn der Boden aus dem Bildschirm verschwindet, erstell einen neuen Boden
+            if (ground.x < -ground.width) {
+                // Zerstöre den Boden und erstelle einen neuen Boden mit einer zufälligen Höhe
+                ground.destroy();
+                this.createGround();  // Erstelle einen neuen Boden am rechten Rand
+            }
         }, this);  // Achte darauf, dass der Kontext korrekt gesetzt wird
 
-        // karotte mitbewegen und despawnen
-        this.carrots.getChildren().forEach(function(carrot) {
+        // Karotte mitbewegen und despawnen
+        this.carrots.getChildren().forEach(function (carrot) {
             carrot.x -= 3 * this.speedFactor;
 
             if (carrot.x < -carrot.width) {
-            carrot.destroy();
+                carrot.destroy();
             }
         }, this);
 
-        if  (this.cursors.right.isDown){
+        if (this.cursors.right.isDown) {
             this.player.setVelocityX(160);
             this.player.anims.play('right', true);
-            
-        }
-        else if (this.cursors.left.isDown){
+        } else if (this.cursors.left.isDown) {
             this.player.setVelocityX(-160);
             this.player.anims.play('left', true);
-        }
-        else{
+        } else {
             this.player.setVelocityX(0);
             this.player.anims.play('turns', true);
         }
-        if (this.cursors.up.isDown && this.player.body.blocked.down){
+
+        if (this.cursors.up.isDown && this.player.body.blocked.down) {
             this.player.setVelocityY(-400);
             this.player.anims.play('jump', true);
             this.sound.play('jump');
         }
-        if (this.cursors.down.isDown){
+
+        if (this.cursors.down.isDown) {
             this.player.setVelocityY(400);
             this.player.anims.play('godown', true);
         }
+
         if (this.spaceKey.isDown && this.flyingEnabled) {
             this.player.body.allowGravity = false;
-            this.player.setVelocityY(-200); 
+            this.player.setVelocityY(-200);
             this.player.anims.play('jump', true);
         } else {
             this.player.body.allowGravity = true;
