@@ -199,25 +199,26 @@ export class StartHard extends Phaser.Scene {
 
         this.platformCounter++;
 
+        platform.hasCarrot = false;
+
 
         // Bei jeder 5. Plattform Karotte erzeugen
         if (this.platformCounter % 3 === 0) {
             const carrot = this.carrots.create(platform.x, platform.y - 150, 'carrot');
             carrot.setScale(0.75); // falls zu groß
+            platform.hasCarrot = true;
         }
 
-        if (Phaser.Math.Between(0, 100) < 40) { // 40% Chance
-    // Bottom-Center Origin, so Y = Unterkante des Spike
-    const spike = this.spikes.create(platform.x, 0, 'spike')
+        // Spike nur, wenn KEINE Karotte drauf ist
+        if (!platform.hasCarrot && Phaser.Math.Between(0, 100) < 40) {
+        const spike = this.spikes.create(platform.x, 0, 'spike')
         .setScale(0.75)
-        .setOrigin(0.5, 1)    // Origin unten in der Mitte
+        .setOrigin(0.5, 1)
         .setDepth(1);
 
-    // Position oberhalb der Plattform
-    spike.y = platform.y - platform.displayHeight / 2;
-
-    // Merke dir die Referenz für später in update()
-    spike.platformRef = platform;
+        // Genau auf der Oberkante der Plattform platzieren
+        spike.y = platform.y - platform.displayHeight / 2;
+        spike.platformRef = platform;
 }
 
     }
