@@ -19,6 +19,7 @@ export class Start extends Phaser.Scene
     flyingEnabled = false;
     flyTimer = null;
     flyText;
+    deathZone;
 
     
 
@@ -47,6 +48,7 @@ export class Start extends Phaser.Scene
         this.load.audio('speedfactor', 'assets/Audio/speedfactor.mp3')
         this.load.audio('backgroundsong', 'assets/Audio/backgroundsong.mp3')
         this.load.image('powerup', 'assets/Items/powerup_wings.png');
+        this.load.image('lava', 'assets/Environment/lava.png');
         
     }
 
@@ -81,9 +83,13 @@ export class Start extends Phaser.Scene
         }
         
       
-        // In create()
         this.deathZone = this.physics.add.staticGroup();
-        this.deathZone.create(400, 982, 'ground').setScale(10, 1).refreshBody();
+
+        // Lava in einer Reihe spawnen (z.B. alle 400px)
+        for (let i = 0; i < 6; i++) {
+            const lava = this.deathZone.create(i * 1722, 935, 'lava').setScale(1.625);
+            lava.refreshBody();
+        }
         
 
         // add player
@@ -337,8 +343,25 @@ export class Start extends Phaser.Scene
 
 
     update() {
+
         // Hintergrund bewegen
         this.background.tilePositionX += 1 * this.speedFactor;
+
+        this.deathZone.getChildren().forEach((lava) => {
+            lava.x -= 3 * this.speedFactor;
+
+         // Wenn Lava ganz aus dem Bildschirm ist, verschiebe sie ganz nach rechts
+            if (lava.x < -lava.width * lava.scaleX) {
+            // Finde rechtestes Lava-Stück
+            const rightmost = this.deathZone.getChildren().reduce((right, curr) => {
+                return (curr.x > right.x) ? curr : right;
+        }, { x: -Infinity });
+
+        lava.x = rightmost.x + lava.width * lava.scaleX;
+    }
+
+    lava.refreshBody(); // Position neu berechnen
+});
 
         // Alle Plattformen bewegen
         this.platforms.getChildren().forEach(function(ground) {
