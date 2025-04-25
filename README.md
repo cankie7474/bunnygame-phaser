@@ -9,3 +9,8 @@
 |21.03.2025          |2|Plattformen richtig angeordnet (Antonio), Animationen: Jump, Run, ... (Can)                 |
 |24.03.2025          |2|Start-Menu (Antonio), Münzen einfügen (Can), PSP erneuert/verbessert (Antonio), Spieler stirbt (Can), Collect Carrots (Antonio)                 |
 |28.03.2025          |2|Restart-Menu (Can), godown-Animation (Antonio), Plattform Höhen und Spawnpunkt des Bunnys angepasst (Can und Antonio),                 |
+|31.03.2025          |2|Spikes probiert, aber nicht geschafft (Antonio und Can)                 |
+|04.04.2025          |2|Soundeffekte (Can), Power-Up (Antonio), Highscore richtig gestellt (Antonio)              |
+|08.04.2025          |2|Hard-Mode und Menü erweitert (Can)               |
+|09.04.2025          |2|Spikes hinzugefügt aber noch nicht richtig positioniert (Can)                |
+|25.04.2025          |2|Spikes richtig gestellt (Can und Antonio),               |
