@@ -42,6 +42,7 @@ export class StartHard extends Phaser.Scene {
     }
 
     create() {
+        
         this.music = this.sound.add('backgroundsong');
         this.music.setLoop(true); // Wiederholt sich immer
         this.music.play();
@@ -198,6 +199,7 @@ export class StartHard extends Phaser.Scene {
 
         this.platformCounter++;
 
+
         // Bei jeder 5. Plattform Karotte erzeugen
         if (this.platformCounter % 3 === 0) {
             const carrot = this.carrots.create(platform.x, platform.y - 150, 'carrot');
@@ -205,11 +207,19 @@ export class StartHard extends Phaser.Scene {
         }
 
         if (Phaser.Math.Between(0, 100) < 40) { // 40% Chance
-            const spike = this.spikes.create(platform.x, platform.y - platform.displayHeight / 2 - 12, 'spike');
-            spike.setScale(0.75);
-            spike.setDepth(1); // über der Plattform
-            spike.platformRef = platform; // Verknüpfung merken
-        }
+    // Bottom-Center Origin, so Y = Unterkante des Spike
+    const spike = this.spikes.create(platform.x, 0, 'spike')
+        .setScale(0.75)
+        .setOrigin(0.5, 1)    // Origin unten in der Mitte
+        .setDepth(1);
+
+    // Position oberhalb der Plattform
+    spike.y = platform.y - platform.displayHeight / 2;
+
+    // Merke dir die Referenz für später in update()
+    spike.platformRef = platform;
+}
+
     }
 
     spawnPowerUp() {
