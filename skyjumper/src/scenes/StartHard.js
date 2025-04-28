@@ -50,7 +50,7 @@ export class StartHard extends Phaser.Scene {
 
         this.gameOver = false;
         this.score = 0;
-        this.speedFactor = 2.5;
+        this.speedFactor = 1.8;
         this.scoreText = this.add.text(16, 16, 'Score: 0', { fontSize: '32px', fill: '#000' });
 
         this.background = this.add.tileSprite(0, 0, 1722, 964, 'background');
@@ -227,6 +227,8 @@ export class StartHard extends Phaser.Scene {
             const carrot = this.carrots.create(platform.x, platform.y - 150, 'carrot');
             carrot.setScale(0.75); // falls zu groß
             platform.hasCarrot = true;
+            carrot.platformRef = platform; // carrot an Plattform koppeln
+            carrot.body.allowGravity = false;
         }
 
         // Spike nur, wenn KEINE Karotte drauf ist
@@ -365,9 +367,9 @@ export class StartHard extends Phaser.Scene {
         const deltaSeconds = delta / 1000;
 
         // Geschwindigkeit in Pixeln pro Sekunde
-        const backgroundSpeed = 50; // z.B. 100 Pixel pro Sekunde
-        const platformSpeed = 50;   // z.B. 300 Pixel pro Sekunde
-        const lavaSpeed = 50;       // gleiche Geschwindigkeit wie Plattformen
+        const backgroundSpeed = 150; // z.B. 100 Pixel pro Sekunde
+        const platformSpeed = 150;   // z.B. 300 Pixel pro Sekunde
+        const lavaSpeed = 150;       // gleiche Geschwindigkeit wie Plattformen
 
         // Hintergrund bewegen
         this.background.tilePositionX += backgroundSpeed * deltaSeconds * this.speedFactor;
@@ -399,7 +401,7 @@ export class StartHard extends Phaser.Scene {
 
         // Alle Plattformen bewegen
         this.platforms.getChildren().forEach(function (ground) {
-            ground.x -= 3 * this.speedFactor; // Beweg die Böden nach links
+            ground.x -= platformSpeed * deltaSeconds * this.speedFactor;
 
             if (this.spikes && this.spikes.getChildren().length > 0) {
                 this.spikes.getChildren().forEach(function (spike) {
@@ -407,7 +409,7 @@ export class StartHard extends Phaser.Scene {
                         spike.x = spike.platformRef.x;
                         spike.y = spike.platformRef.y - spike.displayHeight / 2 - 10;
                     } else {
-                        spike.x -= 3 * this.speedFactor;
+                        spike.x -= platformSpeed * deltaSeconds * this.speedFactor;
                     }
 
                     if (spike.x < -spike.width) {
@@ -426,10 +428,16 @@ export class StartHard extends Phaser.Scene {
 
         // Karotten bewegen
         this.carrots.getChildren().forEach(function(carrot) {
-            carrot.x -= platformSpeed * deltaSeconds * this.speedFactor;
+            if (carrot.platformRef) {
+            carrot.x = carrot.platformRef.x;
+            carrot.y = carrot.platformRef.y - 72; // Höhe beibehalten
+            } 
+            else {
+            carrot.x -= platformSpeed * deltaSeconds * this.speedFactor;}
+        
 
             if (carrot.x < -carrot.width) {
-                carrot.destroy();
+            carrot.destroy();
             }
         }, this);
 
