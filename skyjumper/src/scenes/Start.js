@@ -357,82 +357,85 @@ export class Start extends Phaser.Scene
     }
 
 
-    update() {
-
+    update(time, delta) {
 
         if (!this.gameStarted) {
-        return;
+            return;
         }
 
+        // Umrechnung von Millisekunden auf Sekunden
+        const deltaSeconds = delta / 1000;
+
+        // Geschwindigkeit in Pixeln pro Sekunde
+        const backgroundSpeed = 100; // z.B. 100 Pixel pro Sekunde
+        const platformSpeed = 300;   // z.B. 300 Pixel pro Sekunde
+        const lavaSpeed = 300;       // gleiche Geschwindigkeit wie Plattformen
 
         // Hintergrund bewegen
-        this.background.tilePositionX += 1 * this.speedFactor;
+        this.background.tilePositionX += backgroundSpeed * deltaSeconds * this.speedFactor;
 
+        // Lava bewegen
         this.deathZone.getChildren().forEach((lava) => {
-            lava.x -= 3 * this.speedFactor;
+            lava.x -= lavaSpeed * deltaSeconds * this.speedFactor;
 
-         // Wenn Lava ganz aus dem Bildschirm ist, verschiebe sie ganz nach rechts
             if (lava.x < -lava.width * lava.scaleX) {
-            // Finde rechtestes Lava-Stück
-            const rightmost = this.deathZone.getChildren().reduce((right, curr) => {
-                return (curr.x > right.x) ? curr : right;
-        }, { x: -Infinity });
+                const rightmost = this.deathZone.getChildren().reduce((right, curr) => {
+                    return (curr.x > right.x) ? curr : right;
+                }, { x: -Infinity });
 
-        lava.x = rightmost.x + lava.width * lava.scaleX;
-    }
+                lava.x = rightmost.x + lava.width * lava.scaleX;
+            }
 
-    lava.refreshBody(); // Position neu berechnen
-});
+            lava.refreshBody();
+        });
 
-        // Alle Plattformen bewegen
+        // Plattformen bewegen
         this.platforms.getChildren().forEach(function(ground) {
-            ground.x -= 3 * this.speedFactor; // Beweg die Böden nach links
+            ground.x -= platformSpeed * deltaSeconds * this.speedFactor;
 
-        // Wenn der Boden aus dem Bildschirm verschwindet, erstell einen neuen Boden
-        if (ground.x < -ground.width) {
-            // Zerstöre den Boden und erstelle einen neuen Boden mit einer zufälligen Höhe
-            ground.destroy();
-            this.createGround();  // Erstelle einen neuen Boden am rechten Rand
-        }
-        }, this);  // Achte darauf, dass der Kontext korrekt gesetzt wird
-
-        // karotte mitbewegen und despawnen
-        this.carrots.getChildren().forEach(function(carrot) {
-            carrot.x -= 3 * this.speedFactor;
-
-            if (carrot.x < -carrot.width) {
-            carrot.destroy();
+            if (ground.x < -ground.width) {
+                ground.destroy();
+                this.createGround();
             }
         }, this);
 
-        if  (this.cursors.right.isDown){
+        // Karotten bewegen
+        this.carrots.getChildren().forEach(function(carrot) {
+            carrot.x -= platformSpeed * deltaSeconds * this.speedFactor;
+
+            if (carrot.x < -carrot.width) {
+                carrot.destroy();
+            }
+        }, this);
+
+        // Rest von deinem bisherigen Spieler-Handling (Bewegung, Input) bleibt gleich:
+        if (this.cursors.right.isDown) {
             this.player.setVelocityX(160);
             this.player.anims.play('right', true);
-            
-        }
-        else if (this.cursors.left.isDown){
+        } else if (this.cursors.left.isDown) {
             this.player.setVelocityX(-160);
             this.player.anims.play('left', true);
-        }
-        else{
+        } else {
             this.player.setVelocityX(0);
             this.player.anims.play('turns', true);
         }
-        if (this.cursors.up.isDown && this.player.body.blocked.down){
+
+        if (this.cursors.up.isDown && this.player.body.blocked.down) {
             this.player.setVelocityY(-400);
             this.player.anims.play('jump', true);
             this.sound.play('jump');
         }
-        if (this.cursors.down.isDown){
+        if (this.cursors.down.isDown) {
             this.player.setVelocityY(400);
             this.player.anims.play('godown', true);
         }
         if (this.spaceKey.isDown && this.flyingEnabled) {
             this.player.body.allowGravity = false;
-            this.player.setVelocityY(-200); 
+            this.player.setVelocityY(-200);
             this.player.anims.play('jump', true);
         } else {
             this.player.body.allowGravity = true;
         }
+
     }
 }
