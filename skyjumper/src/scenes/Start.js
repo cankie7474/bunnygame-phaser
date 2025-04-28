@@ -174,6 +174,21 @@ export class Start extends Phaser.Scene
         });
         this.speedText.setVisible(false);
 
+        this.gameStarted = false;
+
+        const { width, height } = this.cameras.main;
+        this.startText = this.add.text(
+        width / 2,
+        height / 2,
+        'Drücke eine Taste, um zu starten',
+        { fontSize: '28px', fill: '#000', align: 'center' }
+        ).setOrigin(0.5); 
+
+        this.input.keyboard.once('keydown', () => {
+        this.gameStarted = true;
+        this.startText.setVisible(false);
+        });    
+
     }
 
     createGround() {
@@ -344,6 +359,13 @@ export class Start extends Phaser.Scene
 
     update() {
 
+<<<<<<< HEAD
+=======
+        if (!this.gameStarted) {
+        return;
+        }
+
+>>>>>>> 2e978ebfdda0e20703f306cffc18efb37f9d535e
         // Hintergrund bewegen
         this.background.tilePositionX += 1 * this.speedFactor;
 
