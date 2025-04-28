@@ -363,6 +363,7 @@ export class Start extends Phaser.Scene
             return;
         }
 
+
         // Umrechnung von Millisekunden auf Sekunden
         const deltaSeconds = delta / 1000;
 
@@ -370,6 +371,7 @@ export class Start extends Phaser.Scene
         const backgroundSpeed = 100; // z.B. 100 Pixel pro Sekunde
         const platformSpeed = 300;   // z.B. 300 Pixel pro Sekunde
         const lavaSpeed = 300;       // gleiche Geschwindigkeit wie Plattformen
+
 
         // Hintergrund bewegen
         this.background.tilePositionX += backgroundSpeed * deltaSeconds * this.speedFactor;
