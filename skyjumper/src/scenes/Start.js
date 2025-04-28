@@ -202,8 +202,8 @@ export class Start extends Phaser.Scene
                         :0;
 
         let randomHeight = 0;
-        if (lastPlatformY > 700){
-            randomHeight = Phaser.Math.Between(lastPlatformY - 200, 700);
+        if (lastPlatformY > 650){
+            randomHeight = Phaser.Math.Between(lastPlatformY - 200, 650);
         }
         else if (lastPlatformY < 300){
             randomHeight = Phaser.Math.Between(lastPlatformY, lastPlatformY + 200);
@@ -359,13 +359,12 @@ export class Start extends Phaser.Scene
 
     update() {
 
-<<<<<<< HEAD
-=======
+
         if (!this.gameStarted) {
         return;
         }
 
->>>>>>> 2e978ebfdda0e20703f306cffc18efb37f9d535e
+
         // Hintergrund bewegen
         this.background.tilePositionX += 1 * this.speedFactor;
 
