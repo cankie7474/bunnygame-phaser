@@ -367,9 +367,9 @@ export class StartHard extends Phaser.Scene {
         const deltaSeconds = delta / 1000;
 
         // Geschwindigkeit in Pixeln pro Sekunde
-        const backgroundSpeed = 150; // z.B. 100 Pixel pro Sekunde
-        const platformSpeed = 150;   // z.B. 300 Pixel pro Sekunde
-        const lavaSpeed = 150;       // gleiche Geschwindigkeit wie Plattformen
+        const backgroundSpeed = 180; // z.B. 100 Pixel pro Sekunde
+        const platformSpeed = 180;   // z.B. 300 Pixel pro Sekunde
+        const lavaSpeed = 180;       // gleiche Geschwindigkeit wie Plattformen
 
         // Hintergrund bewegen
         this.background.tilePositionX += backgroundSpeed * deltaSeconds * this.speedFactor;
@@ -397,11 +397,7 @@ export class StartHard extends Phaser.Scene {
                 ground.destroy();
                 this.createGround();
             }
-        }, this);
-
-        // Alle Plattformen bewegen
-        this.platforms.getChildren().forEach(function (ground) {
-            ground.x -= platformSpeed * deltaSeconds * this.speedFactor;
+        
 
             if (this.spikes && this.spikes.getChildren().length > 0) {
                 this.spikes.getChildren().forEach(function (spike) {
@@ -471,4 +467,5 @@ export class StartHard extends Phaser.Scene {
         }
 
     }
+
 }
