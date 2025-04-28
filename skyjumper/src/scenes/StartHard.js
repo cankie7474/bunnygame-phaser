@@ -355,28 +355,47 @@ export class StartHard extends Phaser.Scene {
         this.time.delayedCall(500, () => this.handleGameOver(), [], this);
     }
 
-    update() {
-      if (!this.gameStarted) {
-      return;
-      }
+    update(time, delta) {
+
+        if (!this.gameStarted) {
+            return;
+        }
+
+        // Umrechnung von Millisekunden auf Sekunden
+        const deltaSeconds = delta / 1000;
+
+        // Geschwindigkeit in Pixeln pro Sekunde
+        const backgroundSpeed = 50; // z.B. 100 Pixel pro Sekunde
+        const platformSpeed = 50;   // z.B. 300 Pixel pro Sekunde
+        const lavaSpeed = 50;       // gleiche Geschwindigkeit wie Plattformen
 
         // Hintergrund bewegen
-        this.background.tilePositionX += 1 * this.speedFactor;
-                this.deathZone.getChildren().forEach((lava) => {
-            lava.x -= 3 * this.speedFactor;
+        this.background.tilePositionX += backgroundSpeed * deltaSeconds * this.speedFactor;
 
-         // Wenn Lava ganz aus dem Bildschirm ist, verschiebe sie ganz nach rechts
+        // Lava bewegen
+        this.deathZone.getChildren().forEach((lava) => {
+            lava.x -= lavaSpeed * deltaSeconds * this.speedFactor;
+
             if (lava.x < -lava.width * lava.scaleX) {
-            // Finde rechtestes Lava-Stück
-            const rightmost = this.deathZone.getChildren().reduce((right, curr) => {
-                return (curr.x > right.x) ? curr : right;
-        }, { x: -Infinity });
+                const rightmost = this.deathZone.getChildren().reduce((right, curr) => {
+                    return (curr.x > right.x) ? curr : right;
+                }, { x: -Infinity });
 
-        lava.x = rightmost.x + lava.width * lava.scaleX;
-    }
+                lava.x = rightmost.x + lava.width * lava.scaleX;
+            }
 
-    lava.refreshBody(); // Position neu berechnen
-});
+            lava.refreshBody();
+        });
+
+        // Plattformen bewegen
+        this.platforms.getChildren().forEach(function(ground) {
+            ground.x -= platformSpeed * deltaSeconds * this.speedFactor;
+
+            if (ground.x < -ground.width) {
+                ground.destroy();
+                this.createGround();
+            }
+        }, this);
 
         // Alle Plattformen bewegen
         this.platforms.getChildren().forEach(function (ground) {
@@ -403,17 +422,18 @@ export class StartHard extends Phaser.Scene {
                 ground.destroy();
                 this.createGround();  // Erstelle einen neuen Boden am rechten Rand
             }
-        }, this);  // Achte darauf, dass der Kontext korrekt gesetzt wird
+        }, this);
 
-        // Karotte mitbewegen und despawnen
-        this.carrots.getChildren().forEach(function (carrot) {
-            carrot.x -= 3 * this.speedFactor;
+        // Karotten bewegen
+        this.carrots.getChildren().forEach(function(carrot) {
+            carrot.x -= platformSpeed * deltaSeconds * this.speedFactor;
 
             if (carrot.x < -carrot.width) {
                 carrot.destroy();
             }
         }, this);
 
+        // Rest von deinem bisherigen Spieler-Handling (Bewegung, Input) bleibt gleich:
         if (this.cursors.right.isDown) {
             this.player.setVelocityX(160);
             this.player.anims.play('right', true);
@@ -430,12 +450,10 @@ export class StartHard extends Phaser.Scene {
             this.player.anims.play('jump', true);
             this.sound.play('jump');
         }
-
         if (this.cursors.down.isDown) {
             this.player.setVelocityY(400);
             this.player.anims.play('godown', true);
         }
-
         if (this.spaceKey.isDown && this.flyingEnabled) {
             this.player.body.allowGravity = false;
             this.player.setVelocityY(-200);
@@ -443,5 +461,6 @@ export class StartHard extends Phaser.Scene {
         } else {
             this.player.body.allowGravity = true;
         }
+
     }
 }
