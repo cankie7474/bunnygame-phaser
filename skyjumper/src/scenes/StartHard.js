@@ -395,11 +395,8 @@ export class StartHard extends Phaser.Scene {
                 ground.destroy();
                 this.createGround();
             }
-        }, this);
+        
 
-        // Alle Plattformen bewegen
-        this.platforms.getChildren().forEach(function (ground) {
-            ground.x -= 3 * this.speedFactor; // Beweg die Böden nach links
 
             if (this.spikes && this.spikes.getChildren().length > 0) {
                 this.spikes.getChildren().forEach(function (spike) {
