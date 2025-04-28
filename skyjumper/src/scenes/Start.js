@@ -359,13 +359,12 @@ export class Start extends Phaser.Scene
 
     update() {
 
-<<<<<<< HEAD
-=======
+
         if (!this.gameStarted) {
         return;
         }
 
->>>>>>> 2e978ebfdda0e20703f306cffc18efb37f9d535e
+
         // Hintergrund bewegen
         this.background.tilePositionX += 1 * this.speedFactor;
 
