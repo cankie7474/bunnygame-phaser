@@ -43,10 +43,6 @@ export class StartHard extends Phaser.Scene {
     }
 
     create() {
-        
-        this.music = this.sound.add('backgroundsong');
-        this.music.setLoop(true); // Wiederholt sich immer
-        this.music.play();
 
         this.gameOver = false;
         this.score = 0;
@@ -177,6 +173,9 @@ export class StartHard extends Phaser.Scene {
         this.input.keyboard.once('keydown', () => {
         this.gameStarted = true;
         this.startText.setVisible(false);
+        this.music = this.sound.add('backgroundsong');
+        this.music.setLoop(true); // Wiederholt sich immer
+        this.music.play();
         });       
     }
 
@@ -318,11 +317,12 @@ export class StartHard extends Phaser.Scene {
         ).setOrigin(0.5);
 
         this.input.keyboard.once('keydown-R', () => {
+            this.music.stop();
             this.scene.restart();
         });
 
         this.input.keyboard.on('keydown-M', () => {
-            this.music?.stop(); // Musik beenden (falls aktiv)
+            this.music.stop(); // Musik beenden (falls aktiv)
             this.scene.start('Startgame'); // zurück zum Hauptmenü
         });
     }
