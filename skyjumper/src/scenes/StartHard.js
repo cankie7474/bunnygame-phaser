@@ -29,6 +29,7 @@ export class StartHard extends Phaser.Scene {
             frameWidth: 120,
             frameHeight: 207
         });
+        this.load.image('bunny_jump', 'assets/Players/bunny1_jump.png');
         this.load.image('ground', 'assets/Environment/ground_grass.png');
         this.load.image('smallground', 'assets/Environment/ground_grass_small.png');
         this.load.image('brokenground', 'assets/Environment/ground_grass_small_broken.png');
@@ -103,11 +104,11 @@ export class StartHard extends Phaser.Scene {
         });
         this.anims.create({
             key: 'jump',
-            frames: [{ key: 'bunny', frame: 5 }]
+            frames: [{ key: 'bunny_jump'}]
         });
         this.anims.create({
             key: 'godown',
-            frames: [{ key: 'bunny', frame: 5 }]
+            frames: [{ key: 'bunny_jump'}]
         });
 
         this.cursors = this.input.keyboard.createCursorKeys();
