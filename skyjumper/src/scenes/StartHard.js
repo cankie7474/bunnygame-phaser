@@ -186,9 +186,14 @@ export class StartHard extends Phaser.Scene {
         this.input.keyboard.once('keydown', () => {
         this.gameStarted = true;
         this.startText.setVisible(false);
-        this.music = this.sound.add('backgroundsong');
-        this.music.setLoop(true); // Wiederholt sich immer
+        this.musicOn = this.registry.get('musicOn') ?? true;
+        this.music = this.sound.add('backgroundsong', { loop: true });
+        if (this.musicOn) {
         this.music.play();
+        }
+
+        // Lokale Kopie der SFX-Flag
+        this.sfxOn = this.registry.get('sfxOn') ?? true;
         });       
     }
 
@@ -465,7 +470,7 @@ export class StartHard extends Phaser.Scene {
         if (this.cursors.up.isDown && this.player.body.blocked.down) {
             this.player.setVelocityY(-400);
             this.player.anims.play('jump', true);
-            this.sound.play('jump');
+            if (this.sfxOn) this.sound.play('jump');
         }
         if (this.cursors.down.isDown) {
             this.player.setVelocityY(400);
