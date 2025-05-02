@@ -82,11 +82,23 @@ export class Start extends Phaser.Scene
       
         this.deathZone = this.physics.add.staticGroup();
 
-        // Lava in einer Reihe spawnen (z.B. alle 400px)
-        for (let i = 0; i < 6; i++) {
-            const lava = this.deathZone.create(i * 1722, 935, 'lava').setScale(1.625);
-            lava.refreshBody();
-        }
+                // 1) Scale-Faktor deklarieren (muss zum Aufruf von .setScale() passen)
+                const scale = 1.625;
+
+                // 2) Original-Bildbreite auslesen (hier 1059px)
+                const src = this.textures.get('lava').getSourceImage();
+                const tileW = src.width * scale; // 1059 * 1.625
+        
+                // 3) Wie viele Tiles brauchst du, damit bei Wrap-Around nie ein Loch bleibt?
+                const count = Math.ceil(this.scale.width / tileW) + 1;
+        
+                // 4) deathZone mit dynamischem Offset aufbauen
+                this.deathZone = this.physics.add.staticGroup();
+                for (let i = 0; i < count; i++) {
+                    this.deathZone.create(i * tileW, 935, 'lava')
+                        .setScale(scale)
+                        .refreshBody();
+                    }
         
 
         // add player
