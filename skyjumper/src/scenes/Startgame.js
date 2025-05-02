@@ -35,5 +35,6 @@ export class Startgame extends Phaser.Scene {
         this.input.keyboard.on('keydown-H', () => {
             this.scene.start('StartHard');
         });
+
     }
 }
