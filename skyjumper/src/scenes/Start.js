@@ -372,7 +372,7 @@ export class Start extends Phaser.Scene
 
     update(time, delta) {
 
-        if (!this.gameStarted) {
+        if (!this.gameStarted || this.gameOver) {
             return;
         }
 
