@@ -14,3 +14,7 @@
 |08.04.2025          |2|Hard-Mode und Menü erweitert (Can)               |
 |09.04.2025          |2|Spikes hinzugefügt aber noch nicht richtig positioniert (Can)                |
 |25.04.2025          |2|Spikes richtig gestellt (Can und Antonio),               |
+|28.04.2025          |2|Lava und Plattformen gefixxt (Antonio), Delta-Zeit hinzugefügt (Antonio und Can)               |
+|01.05.2025          |1|Sounds verändert (Can)              |
+|02.05.2025          |2|Lava gefixxt (Can), Sprung-Animation gefixxt (Can)               |
+|03.05.2025          |2|           |
