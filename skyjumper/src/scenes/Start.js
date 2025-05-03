@@ -440,7 +440,7 @@ export class Start extends Phaser.Scene
             this.player.anims.play('turns', true);
         }
 
-        if (this.cursors.up.isDown && this.player.body.blocked.down) {
+        if (Phaser.Input.Keyboard.JustDown(this.cursors.up) && this.player.body.blocked.down) {
             this.player.setVelocityY(-400);
             this.player.anims.play('jump', true);
             if (this.sfxOn) this.sound.play('jump');
