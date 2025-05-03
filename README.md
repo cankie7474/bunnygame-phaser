@@ -17,4 +17,4 @@
 |28.04.2025          |2|Lava und Plattformen gefixxt (Antonio), Delta-Zeit hinzugefügt (Antonio und Can)               |
 |01.05.2025          |1|Sounds verändert (Can)              |
 |02.05.2025          |2|Lava gefixxt (Can), Sprung-Animation gefixxt (Can)               |
-|03.05.2025          |2|           |
+|03.05.2025          |2|update PSP (Antonio), Spikes verändert (Can)           |
