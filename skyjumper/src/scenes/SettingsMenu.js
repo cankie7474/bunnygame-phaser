@@ -23,12 +23,14 @@ export class SettingsMenu extends Phaser.Scene {
 
       // Titel
       this.add.text(width / 2, height * 0.2, 'Einstellungen', {
-          fontSize: '32px', color: '#ffffff',
+          fontSize: '32px', color: '#000000',
       }).setOrigin(0.5);
 
-      // Musik-Checkbox --- USING YOUR ORIGINAL LOGIC ---
+
+      // Musik-Checkbox 
       this.musicBox = this.add.image(width / 2 - 100, height * 0.4,
           this.musicOn ? 'checkbox_off' : 'checkbox_on' // Reverted to original
+          
       )
       .setInteractive({ useHandCursor: true })
       .setScale(0.5)
@@ -38,10 +40,10 @@ export class SettingsMenu extends Phaser.Scene {
           this.applySettings();
       });
       this.add.text(width / 2 - 60, height * 0.4, 'Musik', {
-          fontSize: '24px', color: '#ffffff'
+          fontSize: '24px', color: '#000000'
       }).setOrigin(0, 0.5);
 
-      // SFX-Checkbox --- USING YOUR ORIGINAL LOGIC ---
+      // SFX-Checkbox 
       this.sfxBox = this.add.image(width / 2 - 100, height * 0.5,
           this.sfxOn ? 'checkbox_off' : 'checkbox_on' // Reverted to original
       )
@@ -53,13 +55,13 @@ export class SettingsMenu extends Phaser.Scene {
           this.applySettings();
       });
       this.add.text(width / 2 - 60, height * 0.5, 'Soundeffekte', {
-          fontSize: '24px', color: '#ffffff'
+          fontSize: '24px', color: '#000000'
       }).setOrigin(0, 0.5);
 
       // Zurück-Button (with darker blue background)
       this.add.text(width / 2, height * 0.75, '← Zurück', {
           fontSize: '20px', color: '#ffffff',
-          backgroundColor: '#4682B4', // Steel Blue (or your choice)
+          backgroundColor: '#4682B4', 
           padding: { x: 10, y: 5 }
       })
       .setOrigin(0.5)
@@ -71,17 +73,16 @@ export class SettingsMenu extends Phaser.Scene {
   }
 
   applySettings() {
-      // Update checkbox textures based on the current state --- USING YOUR ORIGINAL LOGIC ---
-      this.musicBox.setTexture(this.musicOn ? 'checkbox_off' : 'checkbox_on'); // Reverted
-      this.sfxBox.setTexture(this.sfxOn   ? 'checkbox_off' : 'checkbox_on'); // Reverted
+      
+      this.musicBox.setTexture(this.musicOn ? 'checkbox_off' : 'checkbox_on'); 
+      this.sfxBox.setTexture(this.sfxOn   ? 'checkbox_off' : 'checkbox_on'); 
 
-      // Mute/unmute background music
+      
       const bgm = this.sound.get('backgroundsong');
       if (bgm) {
           bgm.setMute(!this.musicOn);
       }
 
-      // SFX muting logic reminder (check registry before playing SFX elsewhere)
-      // if (this.registry.get('sfxOn')) { this.sound.play('some_effect'); }
+      
   }
 }
