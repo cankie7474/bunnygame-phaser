@@ -254,6 +254,7 @@ export class StartHard extends Phaser.Scene {
         .setScale(0.75)
         .setOrigin(0.5, 1)
         .setDepth(1);
+        
 
         // Genau auf der Oberkante der Plattform platzieren
         spike.y = platform.y - platform.displayHeight / 2;
