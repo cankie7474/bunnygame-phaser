@@ -29,6 +29,7 @@ export class StartHard extends Phaser.Scene {
             frameWidth: 120,
             frameHeight: 207
         });
+        this.load.image('bunny_jump', 'assets/Players/bunny1_jump.png');
         this.load.image('ground', 'assets/Environment/ground_grass.png');
         this.load.image('smallground', 'assets/Environment/ground_grass_small.png');
         this.load.image('brokenground', 'assets/Environment/ground_grass_small_broken.png');
@@ -43,10 +44,6 @@ export class StartHard extends Phaser.Scene {
     }
 
     create() {
-        
-        this.music = this.sound.add('backgroundsong');
-        this.music.setLoop(true); // Wiederholt sich immer
-        this.music.play();
 
         this.gameOver = false;
         this.score = 0;
@@ -73,11 +70,23 @@ export class StartHard extends Phaser.Scene {
 
         this.deathZone = this.physics.add.staticGroup();
 
-        // Lava in einer Reihe spawnen (z.B. alle 400px)
-        for (let i = 0; i < 6; i++) {
-            const lava = this.deathZone.create(i * 1722, 935, 'lava').setScale(1.625);
-            lava.refreshBody();
-        }
+        // 1) Scale-Faktor deklarieren (muss zum Aufruf von .setScale() passen)
+        const scale = 1.625;
+
+        // 2) Original-Bildbreite auslesen (hier 1059px)
+        const src = this.textures.get('lava').getSourceImage();
+        const tileW = src.width * scale; // 1059 * 1.625
+
+        // 3) Wie viele Tiles brauchst du, damit bei Wrap-Around nie ein Loch bleibt?
+        const count = Math.ceil(this.scale.width / tileW) + 1;
+
+        // 4) deathZone mit dynamischem Offset aufbauen
+        this.deathZone = this.physics.add.staticGroup();
+        for (let i = 0; i < count; i++) {
+            this.deathZone.create(i * tileW, 935, 'lava')
+                .setScale(scale)
+                .refreshBody();
+            }
 
         // add player
         this.player = this.physics.add.sprite(350, 350, 'bunny');
@@ -107,11 +116,11 @@ export class StartHard extends Phaser.Scene {
         });
         this.anims.create({
             key: 'jump',
-            frames: [{ key: 'bunny', frame: 5 }]
+            frames: [{ key: 'bunny_jump'}]
         });
         this.anims.create({
             key: 'godown',
-            frames: [{ key: 'bunny', frame: 5 }]
+            frames: [{ key: 'bunny_jump'}]
         });
 
         this.cursors = this.input.keyboard.createCursorKeys();
@@ -177,6 +186,14 @@ export class StartHard extends Phaser.Scene {
         this.input.keyboard.once('keydown', () => {
         this.gameStarted = true;
         this.startText.setVisible(false);
+        this.musicOn = this.registry.get('musicOn') ?? true;
+        this.music = this.sound.add('backgroundsong', { loop: true });
+        if (this.musicOn) {
+        this.music.play();
+        }
+
+        // Lokale Kopie der SFX-Flag
+        this.sfxOn = this.registry.get('sfxOn') ?? true;
         });       
     }
 
@@ -318,11 +335,12 @@ export class StartHard extends Phaser.Scene {
         ).setOrigin(0.5);
 
         this.input.keyboard.once('keydown-R', () => {
+            this.music.stop();
             this.scene.restart();
         });
 
         this.input.keyboard.on('keydown-M', () => {
-            this.music?.stop(); // Musik beenden (falls aktiv)
+            this.music.stop(); // Musik beenden (falls aktiv)
             this.scene.start('Startgame'); // zurück zum Hauptmenü
         });
     }
@@ -359,7 +377,7 @@ export class StartHard extends Phaser.Scene {
 
     update(time, delta) {
 
-        if (!this.gameStarted) {
+        if (!this.gameStarted || this.gameOver) {
             return;
         }
 
@@ -449,10 +467,10 @@ export class StartHard extends Phaser.Scene {
             this.player.anims.play('turns', true);
         }
 
-        if (this.cursors.up.isDown && this.player.body.blocked.down) {
+        if (Phaser.Input.Keyboard.JustDown(this.cursors.up) && this.player.body.blocked.down) {
             this.player.setVelocityY(-400);
             this.player.anims.play('jump', true);
-            this.sound.play('jump');
+            if (this.sfxOn) this.sound.play('jump');
         }
         if (this.cursors.down.isDown) {
             this.player.setVelocityY(400);

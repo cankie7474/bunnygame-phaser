@@ -26,6 +26,13 @@ export class Startgame extends Phaser.Scene {
             this.scene.start('StartHard'); // StartHard.js
         });
 
+        // Settings Button
+        let settings = this.add.sprite(860, 700, 'button').setInteractive();
+        this.add.text(860, 700, 'Einstellungen', { fontSize: '24px', fill: '#000' }).setOrigin(0.5);
+        settings.on('pointerdown', () => {
+            this.scene.start('SettingsMenu'); // SettingsMenu.js
+        });
+
         // ENTER = Normal Mode
         this.input.keyboard.on('keydown-ENTER', () => {
             this.scene.start('Start');
@@ -35,5 +42,11 @@ export class Startgame extends Phaser.Scene {
         this.input.keyboard.on('keydown-H', () => {
             this.scene.start('StartHard');
         });
+
+        // ESC = Settings Menu
+        this.input.keyboard.on('keydown-ESC', () => {
+            this.scene.start('SettingsMenu'); // SettingsMenu.js
+        });
+
     }
 }
