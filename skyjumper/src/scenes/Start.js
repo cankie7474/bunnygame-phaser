@@ -87,7 +87,7 @@ export class Start extends Phaser.Scene
 
         // Lava in einer Reihe spawnen (z.B. alle 400px)
         for (let i = 0; i < 6; i++) {
-            const lava = this.deathZone.create(i * 1722, 935, 'lava').setScale(1.625);
+            const lava = this.deathZone.create(i * 1722, 935, 'lava').setScale(1.638);
             lava.refreshBody();
         }
         
