@@ -10,7 +10,7 @@ export class SettingsMenu extends Phaser.Scene {
   }
 
   preload() {
-      // These keys map to your specific images
+      
       this.load.image('checkbox_on',  'assets/HUD/check_square_color.png');
       this.load.image('checkbox_off', 'assets/HUD/check_square_color_cross.png');
   }
@@ -18,8 +18,8 @@ export class SettingsMenu extends Phaser.Scene {
   create() {
       const { width, height } = this.scale;
 
-      // Set background color (Light blue)
-      this.cameras.main.setBackgroundColor('#B0E0E6'); // Or '#ADD8E6' etc.
+      
+      this.cameras.main.setBackgroundColor('#B0E0E6'); 
 
       // Titel
       this.add.text(width / 2, height * 0.2, 'Einstellungen', {
@@ -58,7 +58,7 @@ export class SettingsMenu extends Phaser.Scene {
           fontSize: '24px', color: '#000000'
       }).setOrigin(0, 0.5);
 
-      // Zurück-Button (with darker blue background)
+      // Zurück-Button 
       this.add.text(width / 2, height * 0.75, '← Zurück', {
           fontSize: '20px', color: '#ffffff',
           backgroundColor: '#4682B4', 
@@ -68,7 +68,7 @@ export class SettingsMenu extends Phaser.Scene {
       .setInteractive({ useHandCursor: true })
       .on('pointerdown', () => this.scene.start('Startgame'));
 
-      // Initial settings application
+      
       this.applySettings();
   }
 

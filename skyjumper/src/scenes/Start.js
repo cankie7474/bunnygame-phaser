@@ -82,17 +82,14 @@ export class Start extends Phaser.Scene
       
         this.deathZone = this.physics.add.staticGroup();
 
-                // 1) Scale-Faktor deklarieren (muss zum Aufruf von .setScale() passen)
+                
                 const scale = 1.625;
 
-                // 2) Original-Bildbreite auslesen (hier 1059px)
                 const src = this.textures.get('lava').getSourceImage();
                 const tileW = src.width * scale; // 1059 * 1.625
         
-                // 3) Wie viele Tiles brauchst du, damit bei Wrap-Around nie ein Loch bleibt?
                 const count = Math.ceil(this.scale.width / tileW) + 1;
         
-                // 4) deathZone mit dynamischem Offset aufbauen
                 this.deathZone = this.physics.add.staticGroup();
                 for (let i = 0; i < count; i++) {
                     this.deathZone.create(i * tileW, 935, 'lava')
@@ -202,7 +199,7 @@ export class Start extends Phaser.Scene
         this.music.play();
         }
 
-        // Lokale Kopie der SFX-Flag
+        
         this.sfxOn = this.registry.get('sfxOn') ?? true;
         });  
 
@@ -428,7 +425,7 @@ export class Start extends Phaser.Scene
             }
         }, this);
 
-        // Rest von deinem bisherigen Spieler-Handling (Bewegung, Input) bleibt gleich:
+        
         if (this.cursors.right.isDown) {
             this.player.setVelocityX(160);
             this.player.anims.play('right', true);
