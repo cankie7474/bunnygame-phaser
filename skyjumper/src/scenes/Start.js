@@ -96,6 +96,7 @@ export class Start extends Phaser.Scene
                         .setScale(scale)
                         .refreshBody();
                     }
+
         
 
         // add player
